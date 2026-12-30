@@ -1,5 +1,9 @@
 # Website decisions
 
+## 2026-12-30 — Credit for Snoopy
+
+- Name the rights holder in small gray text at the end of the homepage, the only page that shows the drawing. The credit is a courtesy and does not replace permission. If the rights holder objects, replace the drawing and clear `portraitCredit`.
+
 ## 2026-12-30 — Contact links
 
 - Show the email address and GitHub in the footer of every page, as text links. The address is written out so that people who use webmail can copy it. No phone number or messaging account is published.
@@ -11,13 +15,13 @@
 
 - Use the owner's own wording: Peking University first, then the double degree program at SILS, Waseda University.
 - Say "My ambition is to" and join it with the paragraph on problems and ideas. End that paragraph with the wish to tackle such problems by working across disciplines, in place of the line about disciplinary boundaries. The list of interests is unchanged. The owner turned down a version built around research questions as too academic for an undergraduate.
-- Add the owner's paragraph on what the notes are, with light grammar edits, right before the link to them.
+- Add the owner's paragraph on what the notes are, with light grammar edits. It follows the paragraph on the two universities, together with the link to the notes, so visitors meet the most personal part early.
 
 ## 2026-12-30 — A calmer homepage
 
 The owner found the latest note at the end of the homepage too long, and chose a plain link over a shorter version.
 
-- End the homepage with the link "Latest notes →" to the Notes page. It shows no note text, so the homepage stays an introduction.
+- Link from the homepage to the Notes page with "Latest notes →". It shows no note text, so the homepage stays an introduction.
 - Name a note in the links between notes by its title or its first line as typed.
 - Keep the text in one even column beside the portrait. Text flowing around the drawing broke lines at uneven widths, so this replaces the earlier choice for medium windows.
 

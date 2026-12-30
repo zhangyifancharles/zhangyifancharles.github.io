@@ -1,9 +1,13 @@
 ---
 import profile from '../data/profile.json';
+import { href } from '../lib/links';
 const { email, github, otherLinks }: { email: string; github: string; otherLinks: { label: string; url: string }[] } = profile;
+// The portrait appears on the homepage and its copy at /about/, so its credit does too.
+const credit = [href(), href('about/')].includes(Astro.url.pathname) && profile.portraitCredit;
 ---
-{(email || github || otherLinks.length > 0) && <footer class="site-footer shell">
+{(email || github || otherLinks.length > 0 || credit) && <footer class="site-footer shell">
   {email && <a href={`mailto:${email}`}>{email}</a>}
   {github && <a href={github} rel="me">GitHub</a>}
   {otherLinks.map(({ label, url }) => <a href={url} rel="me">{label}</a>)}
+  {credit && <span class="credit">{credit}</span>}
 </footer>}
