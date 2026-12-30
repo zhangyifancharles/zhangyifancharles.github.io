@@ -1,16 +1,13 @@
 ---
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
-import profile from '../data/profile.json';
-import { getNotes, isPreview } from '../lib/content';
-import { href } from '../lib/links';
+import { site } from '../site';
 import '../styles/global.css';
-interface Props { title?: string; description?: string; noindex?: boolean; article?: boolean; date?: Date; canonicalPath?: string; }
-const { title, description = profile.description, noindex = false, article = false, date, canonicalPath = Astro.url.pathname } = Astro.props;
-const hasNotes = (await getNotes()).length > 0;
-const pageTitle = title ? `${title} · ${profile.readyToPublish ? profile.displayName : profile.siteName}` : profile.displayName;
-const canonical = new URL(canonicalPath, Astro.site ?? Astro.url);
-const socialImage = new URL(href('images/social-card.png'), Astro.site ?? Astro.url);
+/** `date` marks an article. The "footer" slot adds to the end of the footer. */
+interface Props { title?: string; description?: string; date?: Date; noindex?: boolean; }
+const { title, description = site.description, date, noindex = false } = Astro.props;
+const pageTitle = title ? `${title} · ${site.name}` : site.name;
+const address = new URL(Astro.url.pathname, Astro.site);
 ---
 <!doctype html>
 <html lang="en">
@@ -21,26 +18,26 @@ const socialImage = new URL(href('images/social-card.png'), Astro.site ?? Astro.
     <meta name="description" content={description} />
     <meta name="generator" content={Astro.generator} />
     <title>{pageTitle}</title>
-    <link rel="icon" type="image/png" sizes="192x192" href={href('favicon.png')} />
-    <link rel="apple-touch-icon" href={href('favicon.png')} />
-    <link rel="canonical" href={canonical} />
-    <meta name="robots" content={noindex || isPreview || !profile.readyToPublish ? 'noindex, nofollow' : 'index, follow'} />
+    <link rel="icon" type="image/png" sizes="192x192" href="/favicon.png" />
+    <link rel="apple-touch-icon" href="/favicon.png" />
+    <link rel="canonical" href={address} />
+    <link rel="alternate" type="application/rss+xml" title={`${site.name} RSS`} href="/rss.xml" />
+    <meta name="robots" content={noindex ? 'noindex, nofollow' : 'index, follow'} />
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={description} />
-    <meta property="og:type" content={article ? 'article' : 'website'} />
-    <meta property="og:url" content={canonical} />
-    <meta property="og:image" content={socialImage} />
+    <meta property="og:type" content={date ? 'article' : 'website'} />
+    <meta property="og:url" content={address} />
+    <meta property="og:image" content={new URL('/images/social-card.png', Astro.site)} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content={profile.displayName} />
+    <meta property="og:image:alt" content={site.name} />
     <meta name="twitter:card" content="summary_large_image" />
     {date && <meta property="article:published_time" content={date.toISOString()} />}
-    {hasNotes && <link rel="alternate" type="application/rss+xml" title={`${profile.siteName} RSS`} href={href('rss.xml')} />}
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
     <Header />
     <main id="main" tabindex="-1"><slot /></main>
-    <Footer />
+    <Footer><slot name="footer" /></Footer>
   </body>
 </html>

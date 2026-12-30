@@ -1,18 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import remarkNoteSource from '../scripts/remark-note-source.mjs';
-import { isVisible } from '../src/lib/publishing.mjs';
-import { composeNote, noteDate, noteId, parseNote, splitNote } from '../src/lib/notes.mjs';
+import remarkNoteSource from '../src/lib/remark-note-source.ts';
+import { composeNote, noteDate, noteId, parseNote, splitNote } from '../src/lib/notes.ts';
 
-test('production excludes both drafts and samples', () => {
-  assert.equal(isVisible({}), true);
-  assert.equal(isVisible({ draft: true }), false);
-  assert.equal(isVisible({ demo: true }), false);
-});
-test('local preview includes samples but never drafts', () => {
-  assert.equal(isVisible({ demo: true }, { preview: true }), true);
-  assert.equal(isVisible({ draft: true, demo: true }, { preview: true }), false);
-});
 test('a note takes its date from the file name', () => {
   assert.equal(noteDate('2026-12-30-1412').toISOString(), '2026-12-30T00:00:00.000Z');
   assert.equal(noteDate('2026-12-30').toISOString(), '2026-12-30T00:00:00.000Z');
@@ -39,7 +29,7 @@ test('long openings are cut at a whole word', () => {
   assert.match(excerpt, /word…$/);
 });
 test('a note is named by its title, or by its first line as typed', () => {
-  const label = (body) => parseNote('2026-12-30', body).label;
+  const label = (body: string) => parseNote('2026-12-30', body).label;
   assert.equal(label('# A title\n\nText.'), 'A title');
   assert.equal(label(composeNote({ text: 'the key to understand Z-score:\nthe normal curve is a density function.' })), 'the key to understand Z-score');
   assert.equal(label('One thought wrapped\nin the file.'), 'One thought wrapped in the file');
@@ -80,11 +70,11 @@ test('a hand-written note that cannot be put back unchanged is left as it is', (
   assert.equal(splitNote('---\ndemo: true\n---\nText.\n'), undefined);
 });
 test('only a closing source line is marked', () => {
-  const paragraph = (value) => ({ type: 'paragraph', children: [{ type: 'text', value }] });
+  const paragraph = (value: string) => ({ type: 'paragraph', children: [{ type: 'text', value }] });
   const tree = { children: [paragraph('— an opening dash'), paragraph('Text.'), paragraph('— from a class')] };
   remarkNoteSource()(tree);
-  assert.deepEqual(tree.children.map((node) => Boolean(node.data)), [false, false, true]);
+  assert.deepEqual(tree.children.map((node) => 'data' in node), [false, false, true]);
   const single = { children: [paragraph('— from a class')] };
   remarkNoteSource()(single);
-  assert.equal(single.children[0].data, undefined);
+  assert.equal('data' in single.children[0], false);
 });

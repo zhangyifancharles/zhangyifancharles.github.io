@@ -1,45 +1,44 @@
-name: Build and deploy personal website
+name: Check and publish
 
 on:
   push:
     branches: [main]
   pull_request:
-    branches: [main]
   workflow_dispatch:
 
 permissions:
   contents: read
 
-concurrency:
-  group: pages-${{ github.ref }}
-  cancel-in-progress: true
-
 jobs:
   build:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
+    # A newer change replaces one that is still being checked.
+    concurrency:
+      group: build-${{ github.ref }}
+      cancel-in-progress: true
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
         with:
           node-version-file: .nvmrc
           cache: npm
       - run: npm ci
-      - name: Build static website
-        run: node scripts/astro.mjs build
-        env:
-          GITHUB_REPOSITORY: ${{ github.repository }}
-          SITE_URL: ${{ vars.SITE_URL }}
-      - name: Require real profile before public deployment
-        if: github.event_name != 'pull_request'
-        run: npm run release:check
-      - uses: actions/upload-pages-artifact@v3
+      - run: npm run check
+      - uses: actions/upload-pages-artifact@v5
         if: github.event_name != 'pull_request'
         with:
           path: dist
+
   deploy:
     if: github.event_name != 'pull_request'
     needs: build
     runs-on: ubuntu-latest
+    timeout-minutes: 10
+    # A website that is already being published is never interrupted.
+    concurrency:
+      group: pages
+      cancel-in-progress: false
     permissions:
       pages: write
       id-token: write
@@ -47,6 +46,5 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - name: Deploy
-        id: deployment
-        uses: actions/deploy-pages@v4
+      - id: deployment
+        uses: actions/deploy-pages@v5

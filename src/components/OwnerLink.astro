@@ -3,4 +3,9 @@
 interface Props { href: string; }
 ---
 <a class="owner-link" href={Astro.props.href} hidden><slot /></a>
-<script is:inline>try { document.currentScript.previousElementSibling.hidden = !localStorage.getItem('note-key'); } catch {}</script>
+<script>
+  try {
+    const connected = Boolean(localStorage.getItem('note-key'));
+    document.querySelectorAll<HTMLElement>('.owner-link').forEach((link) => { link.hidden = !connected; });
+  } catch { /* Storage is turned off, so this is not the owner's browser. */ }
+</script>

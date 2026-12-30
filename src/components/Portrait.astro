@@ -1,0 +1,13 @@
+---
+import { Image } from 'astro:assets';
+import portrait from '../assets/portrait.png';
+import { site } from '../site';
+---
+<div class="profile-portrait">
+  <Image src={portrait} alt={`Drawing of ${site.name} standing beside Snoopy`} loading="eager" />
+  {/* Closed eyes, in the coordinates of the original 2000px drawing. A new picture needs new ones, or no blink. */}
+  <svg viewBox="395 148 1240 1772" aria-hidden="true">
+    <path d="M810,347a27,15 0 1 0 54,0a27,15 0 1 0-54,0M917,349a27,15 0 1 0 54,0a27,15 0 1 0-54,0" fill="#f9cdaa" />
+    <path d="M815,345Q837,361 860,345M922,347Q944,363 967,347" fill="none" stroke="#0a0a0a" stroke-width="5" stroke-linecap="round" />
+  </svg>
+</div>

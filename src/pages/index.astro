@@ -1,7 +1,12 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import ProfileContent from '../components/ProfileContent.astro';
+import Portrait from '../components/Portrait.astro';
+import { Content as Introduction } from '../content/about.md';
 ---
 <BaseLayout>
-  <ProfileContent />
+  <article class="shell profile-content">
+    <Portrait />
+    <Introduction />
+  </article>
+  <span slot="footer" class="credit">Snoopy © Peanuts Worldwide LLC</span>
 </BaseLayout>

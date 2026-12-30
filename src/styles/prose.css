@@ -16,7 +16,6 @@
 .prose p:has(> img) + p:has(> em:only-child) { font-size: 13px; }
 .prose code { font-family: var(--mono); font-size: .85em; }
 .prose pre { overflow-x: auto; padding: 16px; border: 1px solid var(--line); margin: 1.5em 0; font-size: 13px; line-height: 1.7; tab-size: 2; }
-.prose pre, .prose pre span { background: #fff !important; color: #000 !important; }
 .prose pre code { font-size: inherit; overflow-wrap: normal; }
 .prose table { display: block; max-width: 100%; overflow-x: auto; border-collapse: collapse; font-size: 14px; margin: 1.5em 0; }
 .prose th, .prose td { padding: 8px 14px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }

@@ -1,9 +1,8 @@
 ---
 // The owner's writing page. It is laid out like a published note and saves to GitHub with a key kept only in this browser.
 import BaseLayout from '../layouts/BaseLayout.astro';
-import profile from '../data/profile.json';
-import { href } from '../lib/links';
-const [owner, name] = profile.repository.split('/');
+import { site } from '../site';
+const [owner, name] = site.repository.split('/');
 const createKey = `https://github.com/settings/personal-access-tokens/new?${new URLSearchParams({
   name: 'Website notes', description: 'Publishes notes from my website', target_name: owner, expires_in: '366', contents: 'write',
 })}`;
@@ -24,7 +23,7 @@ const createKey = `https://github.com/settings/personal-access-tokens/new?${new 
       <p class="actions"><button>Connect</button></p>
     </form>
 
-    <form id="note-form" data-repository={profile.repository} data-name={profile.displayName} data-email={profile.commitEmail} data-notes={href('notes/')} data-home={href()} hidden>
+    <form id="note-form" hidden>
       <input id="date" type="date" aria-label="Date" min="1990-01-01" required />
       <input id="title" aria-label="Title (optional)" placeholder="Title, if it needs one" autocomplete="off" />
       <textarea id="text" aria-label="Note" placeholder="What did you notice?" rows="8" required></textarea>

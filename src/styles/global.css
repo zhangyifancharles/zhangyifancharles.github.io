@@ -44,15 +44,17 @@ svg { max-width: 100%; }
   left: 32px;
   right: 32px;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 290px minmax(0, 1fr);
+  grid-template-columns: 1fr auto 1fr;
   align-items: baseline;
+  column-gap: 28px;
+  white-space: nowrap;
 }
 .site-header a { text-decoration: none; }
 .site-header nav a { position: relative; }
 .site-header nav a::after { content: ''; position: absolute; inset: auto 0 -4px; height: 1px; background: #000; transform: scaleX(0); transform-origin: left; transition: transform .25s ease; }
 .site-header nav a:hover::after, .site-header nav a[aria-current='page']::after { transform: none; }
 .site-name { justify-self: start; font-size: 18px; }
-.primary-nav { display: flex; justify-content: center; gap: 42px; font-size: 16px; }
+.primary-nav { display: flex; gap: 42px; font-size: 16px; }
 /* The portrait hangs beside the column; in narrower windows the pair moves left so both stay in view. */
 .profile-content, main:has(.profile-content) + .site-footer { position: relative; left: min(0px, 50vw - 589px); }
 .profile-portrait {
@@ -82,7 +84,7 @@ svg { max-width: 100%; }
 .note-row .prose > :last-child { margin-bottom: 0; }
 .prose .note-title { width: fit-content; font-size: 20px; font-weight: 400; line-height: 1.35; margin: 0 0 5px; }
 .prose .note-source { color: var(--quiet); font-size: 15px; font-style: italic; }
-.prose .demo-tag { color: var(--quiet); font-size: 12px; }
+.prose .draft-tag { color: var(--quiet); font-size: 12px; }
 .prose > h1:first-child { width: fit-content; font-size: 30px; line-height: 1.25; margin-bottom: 26px; }
 .note-short { font-size: 21px; line-height: 1.55; }
 .more-notes { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; margin-top: 72px; padding-top: 18px; border-top: 1px solid var(--line); font-size: 15px; }
@@ -131,7 +133,7 @@ svg { max-width: 100%; }
 /* Let the navigation wrap under the name instead of overlapping it. */
 @media (max-width: 760px) {
   .site-header { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 28px; }
-  .primary-nav { gap: 28px; }
+  .primary-nav { flex-wrap: wrap; gap: 4px 28px; }
   .note-row { grid-template-columns: 52px minmax(0, 1fr); gap: 12px; }
 }
 

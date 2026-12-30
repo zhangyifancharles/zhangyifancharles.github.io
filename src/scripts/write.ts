@@ -1,5 +1,6 @@
 /** The owner's writing page: publish, change, or delete a note through GitHub's API. */
-import { composeNote, localDay, noteId, splitNote } from '../lib/notes.mjs';
+import { composeNote, localDay, noteId, splitNote } from '../lib/notes';
+import { site } from '../site';
 
 const find = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
 const keyForm = find<HTMLFormElement>('key-form');
@@ -12,7 +13,6 @@ const source = find<HTMLInputElement>('source');
 const publish = find<HTMLButtonElement>('publish');
 const remove = find<HTMLButtonElement>('remove');
 const status = find('status');
-const { repository, name, email, notes, home } = form.dataset as Record<string, string>;
 
 const editing = new URLSearchParams(location.search).get('edit');
 let original: { sha: string; asTyped: boolean } | undefined;
@@ -25,13 +25,13 @@ const link = (label: string, url: string) => Object.assign(document.createElemen
 const file = (id: string) => `contents/src/content/notes/${id}.md`;
 const encode = (value: string) => btoa(Array.from(new TextEncoder().encode(value), (byte) => String.fromCharCode(byte)).join(''));
 const decode = (value: string) => new TextDecoder().decode(Uint8Array.from(atob(value.replace(/\s/g, '')), (char) => char.charCodeAt(0)));
-const github = (path: string, init: RequestInit = {}) => fetch(`https://api.github.com/repos/${repository}/${path}`, {
+const github = (path: string, init: RequestInit = {}) => fetch(`https://api.github.com/repos/${site.repository}/${path}`, {
   ...init,
   cache: 'no-store',
   headers: { Accept: 'application/vnd.github+json', Authorization: `Bearer ${localStorage.getItem('note-key')}`, 'X-GitHub-Api-Version': '2022-11-28' },
 });
 const commit = (method: 'PUT' | 'DELETE', id: string, message: string, details: object) => github(file(id), {
-  method, body: JSON.stringify({ message, branch: 'main', committer: { name, email }, ...details }),
+  method, body: JSON.stringify({ message, branch: 'main', committer: { name: site.name, email: site.commitEmail }, ...details }),
 });
 
 function show() {
@@ -77,13 +77,13 @@ async function follow(response: Response, done: string, id?: string) {
     await new Promise((resolve) => setTimeout(resolve, 6000));
     if (latest !== sha) return;
     const run = await github(`actions/runs?head_sha=${sha}&per_page=1`).then((answer) => answer.json()).then((data) => data.workflow_runs?.[0]).catch(() => undefined);
-    if (run?.status !== 'completed') continue;
+    if (run?.status !== 'completed' || run.conclusion === 'cancelled') continue; // a newer update took over
     if (run.conclusion !== 'success') return say(`${done} The website could not be updated, so the previous version is still online. `, link('See what happened', run.html_url), '.');
-    const page = id && `${notes}${id}/`;
-    await Promise.allSettled([home, notes, ...(page ? [page] : [])].map((url) => fetch(url, { cache: 'reload' })));
-    return say(`${done} The website is up to date. `, page ? link('Read it', page) : link('See all notes', notes), '.');
+    const page = id && `/notes/${id}/`;
+    await Promise.allSettled(['/', '/notes/', ...(page ? [page] : [])].map((url) => fetch(url, { cache: 'reload' })));
+    return say(`${done} The website is up to date. `, page ? link('Read it', page) : link('See all notes', '/notes/'), '.');
   }
-  say(`${done} The website is taking longer than usual; look at `, link('Notes', notes), ' in a few minutes.');
+  say(`${done} The website is taking longer than usual; look at `, link('Notes', '/notes/'), ' in a few minutes.');
 }
 
 keyForm.addEventListener('submit', (event) => {

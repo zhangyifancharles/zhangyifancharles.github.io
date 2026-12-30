@@ -1,22 +1,24 @@
-import { getCollection } from 'astro:content';
-import { parseNote } from './notes.mjs';
-import { isVisible } from './publishing.mjs';
+import { getCollection, type CollectionEntry } from 'astro:content';
+import { parseNote } from './notes';
 
-export const isPreview = import.meta.env.DEV;
+const isVisible = ({ data }: { data: { draft: boolean } }) => import.meta.env.DEV || !data.draft;
 
 /** Newest first. File names sort by date and time. */
-export async function getNotes(options: { publishedOnly?: boolean } = {}) {
-  const preview = isPreview && !options.publishedOnly;
-  const entries = await getCollection('notes', ({ data }) => isVisible(data, { preview }));
+export async function getNotes() {
+  const entries = await getCollection('notes', isVisible);
   return entries.map((entry) => ({ entry, ...parseNote(entry.id, entry.body) })).sort((a, b) => (a.id < b.id ? 1 : -1));
 }
+export type Note = Awaited<ReturnType<typeof getNotes>>[number];
+
 /** Most recently started first. */
 export async function getProjects() {
-  const entries = await getCollection('projects', ({ data }) => isVisible(data, { preview: isPreview }));
-  return entries
-    .map((entry) => ({ entry, hasPage: Boolean(entry.body?.trim()) }))
-    .sort((a, b) => b.entry.data.started.localeCompare(a.entry.data.started) || a.entry.id.localeCompare(b.entry.id));
+  const entries = await getCollection('projects', isVisible);
+  return entries.sort((a, b) => b.data.started.localeCompare(a.data.started) || a.id.localeCompare(b.id));
 }
+export type Project = CollectionEntry<'projects'>;
+export const hasPage = (project: Project) => Boolean(project.body?.trim());
+
+export const getPages = () => getCollection('pages', isVisible);
 
 const format = (date: Date, options: Intl.DateTimeFormatOptions) => new Intl.DateTimeFormat('en-US', { timeZone: 'UTC', ...options }).format(date);
 export const formatDate = (date: Date) => format(date, { year: 'numeric', month: 'long', day: 'numeric' });

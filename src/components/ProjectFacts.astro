@@ -1,9 +1,8 @@
 ---
-import type { CollectionEntry } from 'astro:content';
-import { formatPeriod } from '../lib/content';
-interface Props { entry: CollectionEntry<'projects'>; }
-const { data } = Astro.props.entry;
-const facts = [formatPeriod(data.started, data.ended), data.role, data.with.length > 0 && `with ${data.with.join(', ')}`].filter(Boolean);
+import { formatPeriod, type Project } from '../lib/content';
+interface Props { project: Project; }
+const { data } = Astro.props.project;
+const facts = [formatPeriod(data.started, data.ended), data.role, data.with.length > 0 && `with ${data.with.join(', ')}`, data.draft && 'Draft'].filter(Boolean);
 ---
-<p class="entry-meta">{facts.join(' · ')}{data.demo && ' · Sample'}</p>
+<p class="entry-meta">{facts.join(' · ')}</p>
 {data.links.length > 0 && <p class="project-links">{data.links.map(({ label, url }) => <a href={url}>{label}</a>)}</p>}

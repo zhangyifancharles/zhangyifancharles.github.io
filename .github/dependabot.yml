@@ -1,0 +1,21 @@
+# Four times a year, GitHub proposes all updates together as one pull request and runs every check on it.
+# Nothing changes on the website until the pull request is merged. Major versions are upgraded by hand.
+version: 2
+multi-ecosystem-groups:
+  updates:
+    schedule:
+      interval: quarterly
+updates:
+  - package-ecosystem: npm
+    directory: /
+    patterns: ['*']
+    multi-ecosystem-group: updates
+    cooldown:
+      default-days: 7
+    ignore:
+      - dependency-name: '*'
+        update-types: ['version-update:semver-major']
+  - package-ecosystem: github-actions
+    directory: /
+    patterns: ['*']
+    multi-ecosystem-group: updates

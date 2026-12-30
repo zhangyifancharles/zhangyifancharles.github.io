@@ -3,7 +3,6 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import NoteRow from '../../components/NoteRow.astro';
 import OwnerLink from '../../components/OwnerLink.astro';
 import { getNotes } from '../../lib/content';
-import { href } from '../../lib/links';
 import 'katex/dist/katex.min.css';
 const notes = await getNotes();
 const years = [...new Set(notes.map(({ date }) => date.getUTCFullYear()))];
@@ -12,7 +11,7 @@ const years = [...new Set(notes.map(({ date }) => date.getUTCFullYear()))];
   <section class="shell page-content" aria-labelledby="notes-title">
     <div class="page-heading">
       <h1 id="notes-title">Notes</h1>
-      <OwnerLink href={href('new/')}>New note</OwnerLink>
+      <OwnerLink href="/new/">New note</OwnerLink>
     </div>
     {years.map((year) => <section class="note-year" aria-labelledby={`notes-${year}`}>
       <h2 id={`notes-${year}`}>{year}</h2>

@@ -1,12 +1,11 @@
 ---
-import type { getProjects } from '../lib/content';
-import { href } from '../lib/links';
+import { hasPage, type Project } from '../lib/content';
 import ProjectFacts from './ProjectFacts.astro';
-interface Props { project: Awaited<ReturnType<typeof getProjects>>[number]; }
-const { entry, hasPage } = Astro.props.project;
+interface Props { project: Project; }
+const { project } = Astro.props;
 ---
 <article class="project-row">
-  <h2>{hasPage ? <a href={href(`projects/${entry.id}/`)}>{entry.data.title}</a> : entry.data.title}</h2>
-  <p>{entry.data.summary}</p>
-  <ProjectFacts entry={entry} />
+  <h2>{hasPage(project) ? <a href={`/projects/${project.id}/`}>{project.data.title}</a> : project.data.title}</h2>
+  <p>{project.data.summary}</p>
+  <ProjectFacts project={project} />
 </article>

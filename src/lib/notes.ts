@@ -1,7 +1,5 @@
-/** The file name is a note's date and permanent address: 2026-12-30-1412.md, or 2026-12-30.md.
- * @param {string} id
- */
-export function noteDate(id) {
+/** The file name is a note's date and permanent address: 2026-12-30-1412.md, or 2026-12-30.md. */
+export function noteDate(id: string) {
   const day = id.slice(0, 10);
   const date = new Date(`${day}T00:00:00Z`);
   const valid = /^\d{4}-\d{2}-\d{2}(-[a-z0-9-]+)?$/.test(id) && !Number.isNaN(date.getTime()) && date.toISOString().startsWith(day);
@@ -9,8 +7,7 @@ export function noteDate(id) {
   return date;
 }
 
-/** @param {string} markdown */
-function plainText(markdown) {
+function plainText(markdown: string) {
   return markdown
     .replace(/!\[[^\]]*\]\([^)]*\)/g, '')
     .replace(/\[([^\]]+)\]\([^)]*\)/g, '$1')
@@ -22,25 +19,18 @@ function plainText(markdown) {
     .trim();
 }
 
-/** The first sentence, or as many whole words as fit.
- * @param {string} text
- */
-function shorten(text, limit = 140) {
+/** The first sentence, or as many whole words as fit. */
+function shorten(text: string, limit = 140) {
   const sentence = text.match(/^.{20,}?[.!?…](?=\s|$)/)?.[0] ?? text;
   if (sentence.length <= limit) return sentence;
   return `${sentence.slice(0, limit).replace(/\s+\S*$/, '')}…`;
 }
 
-/** A few words that stand for the note in a link: its title, or the first line as typed.
- * @param {string} opening
- */
-const firstLine = (opening) => shorten(plainText(opening.split(/(?: {2,}|\\)\r?\n/)[0]), 70).replace(/[\s:;,.–—-]+$/, '');
+/** A few words that stand for the note in a link: its title, or the first line as typed. */
+const firstLine = (opening: string) => shorten(plainText(opening.split(/(?: {2,}|\\)\r?\n/)[0]), 70).replace(/[\s:;,.–—-]+$/, '');
 
-/** A first line "# Title" makes a longer piece; anything else is a short note.
- * @param {string} id
- * @param {string} [body]
- */
-export function parseNote(id, body = '') {
+/** A first line "# Title" makes a longer piece; anything else is a short note. */
+export function parseNote(id: string, body = '') {
   const text = body.trim();
   const heading = text.match(/^# +(.+)/);
   const paragraphs = (heading ? text.slice(heading[0].length) : text).split(/\r?\n\s*\n/).map((block) => block.trim());
@@ -49,21 +39,15 @@ export function parseNote(id, body = '') {
   return { id, date: noteDate(id), title, label: title || firstLine(opening), excerpt: shorten(plainText(opening)) };
 }
 
-const two = (/** @type {number} */ value) => String(value).padStart(2, '0');
-/** The writer's local day, as YYYY-MM-DD.
- * @param {Date} now
- */
-export const localDay = (now) => `${now.getFullYear()}-${two(now.getMonth() + 1)}-${two(now.getDate())}`;
-/** A new note's file name: the chosen day, then the time of writing.
- * @param {Date} now
- */
-export const noteId = (now, day = localDay(now)) => `${day}-${two(now.getHours())}${two(now.getMinutes())}`;
+const two = (value: number) => String(value).padStart(2, '0');
+/** The writer's local day, as YYYY-MM-DD. */
+export const localDay = (now: Date) => `${now.getFullYear()}-${two(now.getMonth() + 1)}-${two(now.getDate())}`;
+/** A new note's file name: the chosen day, then the time of writing. */
+export const noteId = (now: Date, day = localDay(now)) => `${day}-${two(now.getHours())}${two(now.getMinutes())}`;
 
-/** Turn what was typed on the writing page into a note file that reads the same way on the site.
- * @param {{ text: string, title?: string, source?: string }} note
- */
-export function composeNote({ text, title = '', source = '' }) {
-  const oneLine = (/** @type {string} */ value) => value.replace(/\s+/g, ' ').trim();
+/** Turn what was typed on the writing page into a note file that reads the same way on the site. */
+export function composeNote({ text, title = '', source = '' }: { text: string; title?: string; source?: string }) {
+  const oneLine = (value: string) => value.replace(/\s+/g, ' ').trim();
   const from = oneLine(source).replace(/^(?:[—–-]+ ?)?(?:from )?/i, '');
   const body = text
     .replace(/\r\n?/g, '\n')
@@ -75,12 +59,10 @@ export function composeNote({ text, title = '', source = '' }) {
   return `${parts.join('\n\n').replace(/(```[\s\S]*?```|`[^`]*`|\\.|\$\$[\s\S]*?\$\$|\$(?=[^\s$])[^$\n]*(?<=[^\s$])\$(?!\d))|\$/g, (_, kept) => kept ?? '\\$')}\n`;
 }
 
-/** The reverse of composeNote, for editing. Returns undefined for a hand-written file it could not put back unchanged.
- * @param {string} file
- */
-export function splitNote(file) {
+/** The reverse of composeNote, for editing. Returns undefined for a hand-written file it could not put back unchanged. */
+export function splitNote(file: string) {
   const [, title = '', body, source = ''] = file.match(/^(?:# (.+)\n\n)?([\s\S]*?)(?:\n\n— from (.+))?\n*$/) ?? [];
-  const typed = (/** @type {string} */ value) => value.replace(/ {2}\n/g, '\n').replace(/\\\$/g, '$').replace(/^\\(?=---|\+\+\+)/, '');
+  const typed = (value: string) => value.replace(/ {2}\n/g, '\n').replace(/\\\$/g, '$').replace(/^\\(?=---|\+\+\+)/, '');
   const note = { title: typed(title), text: typed(body ?? ''), source: typed(source) };
   return composeNote(note) === file ? note : undefined;
 }

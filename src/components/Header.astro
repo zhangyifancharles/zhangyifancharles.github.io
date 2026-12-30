@@ -1,16 +1,11 @@
 ---
-import profile from '../data/profile.json';
-import { href } from '../lib/links';
-const path = Astro.url.pathname;
-const isAbout = path === href() || path.startsWith(href('about/'));
-const isNotes = path.startsWith(href('notes/'));
-const isProject = path.startsWith(href('projects/'));
+import { site } from '../site';
+const here = Astro.url.pathname;
+const isCurrent = (path: string) => (path === '/' ? here === path : here.startsWith(path));
 ---
 <header class="site-header">
-  <a class="site-name" href={href()}>{profile.displayName}</a>
+  <a class="site-name" href="/">{site.name}</a>
   <nav class="primary-nav" aria-label="Main navigation">
-    <a href={href()} aria-current={isAbout ? 'page' : undefined}>About</a>
-    <a href={href('notes/')} aria-current={isNotes ? 'page' : undefined}>Notes</a>
-    <a href={href('projects/')} aria-current={isProject ? 'page' : undefined}>Projects</a>
+    {site.menu.map(({ label, path }) => <a href={path} aria-current={isCurrent(path) ? 'page' : undefined}>{label}</a>)}
   </nav>
 </header>

@@ -2,14 +2,12 @@
 import { render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import OwnerLink from '../../components/OwnerLink.astro';
-import { getNotes, formatDate, isoDate } from '../../lib/content';
-import { href } from '../../lib/links';
+import { getNotes, formatDate, isoDate, type Note } from '../../lib/content';
 import 'katex/dist/katex.min.css';
 export async function getStaticPaths() {
   const notes = await getNotes();
   return notes.map((note, index) => ({ params: { id: note.id }, props: { note, newer: notes[index - 1], older: notes[index + 1] } }));
 }
-type Note = Awaited<ReturnType<typeof getNotes>>[number];
 interface Props { note: Note; newer?: Note; older?: Note; }
 const { note, newer, older } = Astro.props;
 const { Content } = await render(note.entry);
@@ -17,17 +15,17 @@ const date = formatDate(note.date);
 const DateLine = note.title ? 'p' : 'h1';
 const name = ({ label, date }: Note) => label || formatDate(date);
 ---
-<BaseLayout title={note.title ?? date} description={note.excerpt || undefined} article date={note.date}>
+<BaseLayout title={note.title ?? date} description={note.excerpt || undefined} date={note.date}>
   <div class="shell page-content">
     <div class="page-heading">
-      <a class="back-link" href={href('notes/')}>← Notes</a>
-      <OwnerLink href={`${href('new/')}?edit=${note.id}`}>Edit</OwnerLink>
+      <a class="back-link" href="/notes/">← Notes</a>
+      <OwnerLink href={`/new/?edit=${note.id}`}>Edit</OwnerLink>
     </div>
     <DateLine class="entry-meta"><time datetime={isoDate(note.date)}>{date}</time></DateLine>
     <article class:list={['prose', !note.title && 'note-short']} style={`--name: note-${note.id}`}><Content /></article>
     {(newer || older) && <nav class="more-notes" aria-label="More notes">
-      {older && <a href={href(`notes/${older.id}/`)} rel="prev"><span>← Earlier</span>{name(older)}</a>}
-      {newer && <a class="newer" href={href(`notes/${newer.id}/`)} rel="next"><span>Later →</span>{name(newer)}</a>}
+      {older && <a href={`/notes/${older.id}/`} rel="prev"><span>← Earlier</span>{name(older)}</a>}
+      {newer && <a class="newer" href={`/notes/${newer.id}/`} rel="next"><span>Later →</span>{name(newer)}</a>}
     </nav>}
   </div>
 </BaseLayout>
