@@ -16,7 +16,6 @@ export const site = {
   /** The links at the bottom of every page, in order. */
   links: [
     { label: 'zhangcharlesyifan@gmail.com', url: 'mailto:zhangcharlesyifan@gmail.com' },
-    { label: 'GitHub', url: 'https://github.com/zhangyifancharles' },
   ],
 
   /** Where the writing page saves notes, and the anonymous address that signs them. */
