@@ -6,7 +6,7 @@ Live website: https://zhangyifancharles.github.io/
 
 Source repository: https://github.com/zhangyifancharles/zhangyifancharles.github.io
 
-The design uses a pure white background, black text, serif typography, and a centered 650px reading column. Gray is used only for dates, sources, and other small details. The header places the name on the left, About / Notes / Projects in the center, and configured contact links on the right. The homepage is a personal introduction followed by one line linking to the latest note. There are no decorative illustrations, cards, promotional headings, or colored accents.
+The design uses a pure white background, black text, serif typography, and a centered 650px reading column. Gray is used only for dates, sources, and other small details. The header places the name on the left, and About / Notes / Projects in the center. The footer of every page holds the contact links. The notes also have an RSS feed, `/rss.xml`, which feed readers find from the page's address; no visible link points to it. The homepage is a personal introduction that ends with a link to the latest notes. Apart from the portrait there are no illustrations, cards, promotional headings, or colored accents.
 
 ## Local development
 
@@ -71,7 +71,7 @@ Text below the metadata gives the project its own page. Without it, the project 
 
 The introduction is `src/content/about.md`, in Markdown, so it can hold links. Its first line is the greeting. The same text is used on `/` and `/about/`; `/about/` names `/` as its canonical address and is left out of the sitemap.
 
-`src/data/profile.json` holds the name, the site description, the portrait, the repository, the anonymous GitHub address used to sign published notes (`commitEmail`), and the contact links shown at the right of the header (`email`, `github`, `otherLinks`). Empty contact fields are omitted.
+`src/data/profile.json` holds the name, the site description, the portrait, the repository, the anonymous GitHub address used to sign published notes (`commitEmail`), and the contact links shown in the footer (`email`, `github`, `otherLinks`). Empty contact fields are omitted.
 
 The portrait is a drawing of the owner and Snoopy, shown at the right of the introduction. In windows up to 960px wide it takes the right side of the text column, and up to 640px wide it sits above the text. It blinks now and then, and when the pointer is over it; the closed eyes are drawn in `src/components/ProfileContent.astro` in the coordinates of the original 2000px drawing, so a new picture needs new coordinates or no blink. The tab icon `public/favicon.png` is the face from the same drawing. Keep the original drawing outside the repository. Typography uses local Georgia / Times fonts without external font requests. The link preview image is `public/images/social-card.png`, exported from the SVG beside it.
 
@@ -93,6 +93,6 @@ The deployment build command is `node scripts/astro.mjs build`. The deployment w
 - Desktop layout that adapts to narrow windows; no dedicated mobile navigation or mobile stylesheet.
 - Static pages; no account system, database, comments, or analytics.
 - Published as ZHANG Yifan Charles at https://zhangyifancharles.github.io/.
-- Owner-supplied biography and research interest are published; contact information, real notes, and real projects remain empty until supplied.
+- Owner-supplied biography, research interests, contact links, and notes are published; real projects remain empty until supplied.
 
 See `docs/DECISIONS.md` for the latest scope decisions.

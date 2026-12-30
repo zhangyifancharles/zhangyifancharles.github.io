@@ -1,5 +1,11 @@
 # Website decisions
 
+## 2026-12-30 — Contact links
+
+- Show Email and GitHub in the footer of every page, as text links. Hovering over Email shows the address. No phone number or messaging account is published.
+- Do not put them in the header: with the name and navigation it would hold six or more links, and narrow windows would need a different place for them. The footer is the same on every screen and follows the introduction on the homepage.
+- Drop the footer's Home link, which repeats the name and About in the header, and the RSS link, which few visitors would recognize. The feed itself stays, and feed readers still find it from the page's address.
+
 ## 2026-12-30 — Introduction wording
 
 - Use the owner's own wording: Peking University first, then the double degree program at SILS, Waseda University.

@@ -1,10 +1,9 @@
 ---
-import { href } from '../lib/links';
-interface Props { hasNotes: boolean; }
-const { hasNotes } = Astro.props;
-const isHome = Astro.url.pathname === href();
+import profile from '../data/profile.json';
+const { email, github, otherLinks }: { email: string; github: string; otherLinks: { label: string; url: string }[] } = profile;
 ---
-{(!isHome || hasNotes) && <footer class="site-footer shell">
-  {!isHome && <a href={href()}>Home</a>}
-  {hasNotes && <a href={href('rss.xml')}>RSS</a>}
+{(email || github || otherLinks.length > 0) && <footer class="site-footer shell">
+  {email && <a href={`mailto:${email}`} title={email}>Email</a>}
+  {github && <a href={github} rel="me">GitHub</a>}
+  {otherLinks.map(({ label, url }) => <a href={url} rel="me">{label}</a>)}
 </footer>}

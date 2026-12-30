@@ -5,7 +5,6 @@ const path = Astro.url.pathname;
 const isAbout = path === href() || path.startsWith(href('about/'));
 const isNotes = path.startsWith(href('notes/'));
 const isProject = path.startsWith(href('projects/'));
-const hasSocial = Boolean(profile.email || profile.github || profile.otherLinks.length);
 ---
 <header class="site-header">
   <a class="site-name" href={href()}>{profile.displayName}</a>
@@ -14,9 +13,4 @@ const hasSocial = Boolean(profile.email || profile.github || profile.otherLinks.
     <a href={href('notes/')} aria-current={isNotes ? 'page' : undefined}>Notes</a>
     <a href={href('projects/')} aria-current={isProject ? 'page' : undefined}>Projects</a>
   </nav>
-  {hasSocial && <nav class="social-nav" aria-label="Contact and social links">
-    {profile.email && <a href={`mailto:${profile.email}`}>Email</a>}
-    {profile.github && <a href={profile.github} rel="me">GitHub</a>}
-    {profile.otherLinks.map((link: { label: string; url: string }) => <a href={link.url} rel="me">{link.label}</a>)}
-  </nav>}
 </header>
