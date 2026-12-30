@@ -16,7 +16,7 @@ The owner is an undergraduate and wants the site to show ongoing thinking rather
 - Limit the small caption style to an italic line right below an image. It had also shrunk any paragraph containing a single italic phrase.
 - Show contact links in the header only.
 - Not adopted: another template, site search, comments, tags, dark mode, and page transitions.
-- Checked in the local preview. The test suite, Astro check, output checker, and production build were updated where needed but not run, per the owner's earlier instruction.
+- Checked in the local preview. With the owner's approval for this change, the tests, profile check, Astro check, production build, and output checker were run and passed, both on the site as it is and on a temporary copy containing real-style notes and a project.
 
 ## 2026-12-30 — Small fixes after a full review
 
