@@ -16,4 +16,8 @@ Here's what I'm curious about right now:
 - Risk perception and decision-making.
 - Urban studies.
 
+Outside of my studies, I'm a super Snoopy lover. I love traveling, especially to food markets, night markets, and political institutions. For music, it's G.E.M.
+
+If any of this interests you too, feel free to write to me or contact me on Instagram.
+
 [Latest notes →](/notes/)
