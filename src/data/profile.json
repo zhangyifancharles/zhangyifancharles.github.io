@@ -3,26 +3,9 @@
   "displayName": "ZHANG Yifan Charles",
   "siteName": "ZHANG Yifan Charles",
   "description": "ZHANG Yifan Charles — curious about machine behavior and LLM-based social simulation, political behavior, AI alignment, risk perception, and urban studies.",
-  "headline": [],
-  "introduction": "So nice to meet you here!",
-  "currentFocus": "",
-  "about": [
-    "I'm currently an undergraduate at the School of International Liberal Studies, Waseda University, and the School of International Studies, Peking University.",
-    "My aim is to explore the mechanisms that shape our society.",
-    "I believe real, interesting problems and ideas matter. Problems should never be confined by disciplinary boundaries."
-  ],
   "email": "",
   "github": "",
   "otherLinks": [],
-  "resume": "",
-  "beliefs": [],
-  "interests": [
-    "Machine behavior and LLM-based social simulation.",
-    "Political behavior and political emotions.",
-    "AI alignment and global governance.",
-    "Risk perception and decision-making.",
-    "Urban studies."
-  ],
   "portrait": "images/zhang-yifan-charles.jpg",
-  "greeting": "hi! i'm yifan charles!"
+  "repository": "zhangyifancharles/zhangyifancharles.github.io"
 }

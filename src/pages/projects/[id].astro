@@ -1,0 +1,23 @@
+---
+import { render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ProjectFacts from '../../components/ProjectFacts.astro';
+import { getProjects } from '../../lib/content';
+import { href } from '../../lib/links';
+import 'katex/dist/katex.min.css';
+export async function getStaticPaths() {
+  return (await getProjects()).filter(({ hasPage }) => hasPage).map(({ entry }) => ({ params: { id: entry.id }, props: { entry } }));
+}
+interface Props { entry: Awaited<ReturnType<typeof getProjects>>[number]['entry']; }
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+---
+<BaseLayout title={entry.data.title} description={entry.data.summary}>
+  <div class="shell page-content">
+    <a class="back-link" href={href('projects/')}>← Projects</a>
+    <h1>{entry.data.title}</h1>
+    <p>{entry.data.summary}</p>
+    <ProjectFacts entry={entry} />
+    <article class="prose"><Content /></article>
+  </div>
+</BaseLayout>

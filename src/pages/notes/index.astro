@@ -1,0 +1,18 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import NoteRow from '../../components/NoteRow.astro';
+import { getNotes } from '../../lib/content';
+import 'katex/dist/katex.min.css';
+const notes = await getNotes();
+const years = [...new Set(notes.map(({ date }) => date.getUTCFullYear()))];
+---
+<BaseLayout title="Notes" description="Short thoughts and longer pieces, newest first.">
+  <section class="shell page-content" aria-labelledby="notes-title">
+    <h1 id="notes-title">Notes</h1>
+    {years.map((year) => <section class="note-year" aria-labelledby={`notes-${year}`}>
+      <h2 id={`notes-${year}`}>{year}</h2>
+      {notes.filter(({ date }) => date.getUTCFullYear() === year).map((note) => <NoteRow note={note} />)}
+    </section>)}
+    {notes.length === 0 && <p>No notes yet.</p>}
+  </section>
+</BaseLayout>

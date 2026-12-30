@@ -2,12 +2,12 @@ import { readFile } from 'node:fs/promises';
 const profile = JSON.parse(await readFile(new URL('../src/data/profile.json', import.meta.url), 'utf8'));
 const errors = [];
 if (profile.readyToPublish !== true) errors.push('Set readyToPublish to true when the owner approves publication.');
-for (const key of ['displayName', 'siteName', 'description', 'introduction']) {
+for (const key of ['displayName', 'siteName', 'description']) {
   if (typeof profile[key] !== 'string' || !profile[key].trim() || /your name|to be added|placeholder/i.test(profile[key])) errors.push(`${key} must contain real, non-placeholder text.`);
 }
-for (const key of ['about', 'beliefs', 'interests']) {
-  if (!Array.isArray(profile[key]) || profile[key].some((item) => typeof item !== 'string' || !item.trim())) errors.push(`${key} must be an array of non-empty strings; an empty array is allowed.`);
-}
+const about = await readFile(new URL('../src/content/about.md', import.meta.url), 'utf8');
+if (!/^# +\S/.test(about.trim())) errors.push('src/content/about.md must begin with a greeting line, such as "# Hello".');
+if (!/^[\w.-]+\/[\w.-]+$/.test(profile.repository ?? '')) errors.push('repository must look like owner/name.');
 if (profile.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(profile.email)) errors.push('Invalid email address.');
 for (const [label, value] of [['GitHub', profile.github], ...profile.otherLinks.map((link) => [link.label, link.url])]) {
   if (!value) continue;

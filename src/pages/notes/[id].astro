@@ -1,0 +1,22 @@
+---
+import { render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getNotes, formatDate, isoDate } from '../../lib/content';
+import { href } from '../../lib/links';
+import 'katex/dist/katex.min.css';
+export async function getStaticPaths() {
+  return (await getNotes()).map((note) => ({ params: { id: note.id }, props: { note } }));
+}
+interface Props { note: Awaited<ReturnType<typeof getNotes>>[number]; }
+const { note } = Astro.props;
+const { Content } = await render(note.entry);
+const date = formatDate(note.date);
+const DateLine = note.title ? 'p' : 'h1';
+---
+<BaseLayout title={note.title ?? date} description={note.excerpt || undefined} article date={note.date}>
+  <div class="shell page-content">
+    <a class="back-link" href={href('notes/')}>← Notes</a>
+    <DateLine class="entry-meta"><time datetime={isoDate(note.date)}>{date}</time></DateLine>
+    <article class="prose"><Content /></article>
+  </div>
+</BaseLayout>

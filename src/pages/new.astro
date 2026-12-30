@@ -1,0 +1,20 @@
+---
+// A private shortcut to bookmark: opens GitHub's editor on a new note named after the current time.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import profile from '../data/profile.json';
+const editor = `https://github.com/${profile.repository}/new/main/src/content/notes`;
+---
+<BaseLayout title="New note" noindex>
+  <section class="shell page-content">
+    <h1>New note</h1>
+    <p><a id="new-note" href={editor}>Write a note on GitHub</a></p>
+  </section>
+  <script is:inline>
+    const link = document.getElementById('new-note');
+    const now = new Date();
+    const two = (value) => String(value).padStart(2, '0');
+    const day = `${now.getFullYear()}-${two(now.getMonth() + 1)}-${two(now.getDate())}`;
+    link.href += `?filename=${day}-${two(now.getHours())}${two(now.getMinutes())}.md`;
+    location.replace(link.href);
+  </script>
+</BaseLayout>

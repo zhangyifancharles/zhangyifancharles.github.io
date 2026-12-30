@@ -6,7 +6,7 @@ Live website: https://zhangyifancharles.github.io/
 
 Source repository: https://github.com/zhangyifancharles/zhangyifancharles.github.io
 
-The design uses a pure white background, black text, serif typography, and a centered 650px reading column. The header places the name on the left, About / Blog / Projects in the center, and configured contact links on the right. The homepage is a personal introduction in short paragraphs; writing is listed on a separate Blog page with dates on the left and titles on the right. There are no decorative illustrations, cards, promotional headings, or colored accents. Blog and Projects are permanent header links. Empty archives display No posts yet / No projects yet; development samples are excluded from the public website. A quiet project link also appears in the introduction when projects exist. The public article entry is called Blog; no separate Writing entry is displayed.
+The design uses a pure white background, black text, serif typography, and a centered 650px reading column. The header places the name on the left, About / Notes / Projects in the center, and configured contact links on the right. The homepage is a personal introduction followed by one line linking to the latest note. There are no decorative illustrations, cards, promotional headings, or colored accents.
 
 ## Local development
 
@@ -19,44 +19,76 @@ npm run dev
 
 Open `http://127.0.0.1:4321/`. If running from an agent environment that backgrounds Astro automatically, use `npm run dev -- --ignore-lock` for a foreground server.
 
-## Personalize the site
+## Write a note
 
-Edit `src/data/profile.json` to add your name, greeting, introduction, biography paragraphs (`about`), current focus, and optional contact links. Optional `beliefs` and `interests` arrays render as simple lists; beliefs use two columns. Empty sections are omitted. The same personal introduction is used on `/` and `/about/`; `/about/` names `/` as its canonical address and is left out of the sitemap. The Blog page keeps its existing `/writing/` URL so existing article links continue to work. Typography uses local Georgia / Times fonts without external font requests. The owner-supplied portrait is displayed at the right of the introduction on the homepage and About page, and above it in windows up to 1065px wide. Its path is configured with `portrait` in the profile data. The published JPEG is cropped, resized to 640 × 800, and saved without original camera metadata; the original photo is preserved outside the repository. Photos and article images keep their natural color within the black-and-white page layout. The link preview image is `public/images/social-card.png`, exported from the SVG beside it. No biography or contact information has been invented. The owner supplied the name ZHANG Yifan Charles, the greeting, university affiliations, personal outlook, and current interest in LLM-based social simulation, and approved publication. The introduction is lightly edited for English spelling and grammar. Optional contact fields remain empty until supplied.
+Notes hold everything from a two-sentence thought to a full article. A note is a plain text file in `src/content/notes/`, named after its date and time:
 
-Write articles in `src/content/writing/` and project descriptions in `src/content/projects/`. All current samples are in English and have `demo: true`: they appear in development and are excluded from production output. Drafts are excluded in both modes. Keep confidential drafts outside any public repository.
+```text
+2026-12-30-1412.md
+```
 
-An article starts with metadata such as:
+```markdown
+Two or three sentences, whatever I noticed.
+
+— from a seminar on social capital
+```
+
+- No metadata is needed. The date, the order, and the permanent address `/notes/2026-12-30-1412/` all come from the file name. `2026-12-30.md` also works.
+- A note without a title appears in full in the list.
+- To turn it into a longer piece, make the first line `# A title`. The list then shows the title and the first sentence, and the address stays the same.
+- Name the source on the last line if there is one. It is ordinary text, so colons and quotation marks are safe.
+- Markdown, footnotes, code, and `$math$` work. Put an image beside the note and write `![What it shows](./chart.png)`. An italic line right below an image becomes its caption.
+
+To write from a phone, bookmark https://zhangyifancharles.github.io/new/ while signed in to GitHub. It opens GitHub's editor on a new note with the file name filled in. Committing to `main` publishes it. The page is not linked from the site or listed for search engines, and only people with write access to the repository can add a note.
+
+This repository is public, and deleted text stays in its history. Keep private thoughts and drafts elsewhere.
+
+## Add a project
+
+Create a file in `src/content/projects/`. The file name becomes its address.
 
 ```yaml
 ---
-title: "An article title"
-summary: "A short description of the article."
-slug: an-article-title
-date: 2026-10-23
-kind: essay
-lang: en
-featured: false
-draft: false
-demo: false
+title: "A project title"
+summary: "One or two sentences."
+started: 2026-09
+ended: 2026-12          # leave out while it is in progress
+role: "What I did"      # optional
+with: ["A collaborator"] # optional
+links:                  # optional
+  - label: Code
+    url: https://example.org/
 ---
 ```
 
-Use `kind: technical` for a technical article with a summary and table of contents. Code highlighting and mathematical notation are rendered during the build. Put images in `public/images/` and use descriptive English alt text.
+Text below the metadata gives the project its own page. Without it, the project stays a single row on the Projects page. Link to related notes from that text.
+
+## Edit the introduction
+
+The introduction is `src/content/about.md`, in Markdown, so it can hold links. Its first line is the greeting. The same text is used on `/` and `/about/`; `/about/` names `/` as its canonical address and is left out of the sitemap.
+
+`src/data/profile.json` holds the name, the site description, the portrait, the repository, and the contact links shown at the right of the header (`email`, `github`, `otherLinks`). Empty contact fields are omitted.
+
+The portrait is displayed at the right of the introduction, and above it in windows up to 1065px wide. The published JPEG is cropped, resized to 640 × 800, and saved without original camera metadata; the original photo is preserved outside the repository. Typography uses local Georgia / Times fonts without external font requests. The link preview image is `public/images/social-card.png`, exported from the SVG beside it.
+
+## Samples and drafts
+
+Files with `demo: true` in their metadata appear in local development and are excluded from the public website. Files with `draft: true` are excluded in both.
 
 ## GitHub Pages
 
 A deployment workflow is included in `.github/workflows/deploy.yml`. It supports both `USERNAME.github.io` repositories and project repositories with a URL subpath. Configure the repository's Pages source as **GitHub Actions**. A custom domain can be specified with the `SITE_URL` repository variable and the corresponding GitHub Pages domain settings.
 
-The owner has approved publication and `readyToPublish` is `true`. The profile guard requires a real name and introduction; biography, headline, interests, and contact information are optional. The release guard prevents publishing an unapproved or placeholder profile. The site uses `zhangyifancharles/zhangyifancharles.github.io`, following the owner's account and repository rename on 2026-10-23, with GitHub Actions as the Pages source. Future pushes to `main` automatically rebuild and publish the site.
+The owner has approved publication and `readyToPublish` is `true`. The profile guard requires a real name, a site description, and an introduction that begins with a greeting; contact information is optional. The release guard prevents publishing an unapproved or placeholder profile. The site uses `zhangyifancharles/zhangyifancharles.github.io`, following the owner's account and repository rename on 2026-10-23, with GitHub Actions as the Pages source. Future pushes to `main` automatically rebuild and publish the site.
 
 The deployment build command is `node scripts/astro.mjs build`. The deployment workflow runs only the static build and the profile publication guard; it does not run the test suite, Astro check, or output checker, as requested. The static build and GitHub Pages deployment completed successfully on 2026-10-23. No tests or browser validation were run. The optional `npm run build` command also performs Astro and output checks; those checks are not part of the deployment workflow.
 
 ## Current scope
 
-- English interface, metadata, sample writing, and sample projects.
+- English interface, metadata, sample notes, and sample projects.
 - Desktop layout that adapts to narrow windows; no dedicated mobile navigation or mobile stylesheet.
 - Static pages; no account system, database, comments, or analytics.
 - Published as ZHANG Yifan Charles at https://zhangyifancharles.github.io/.
-- Owner-supplied biography and research interest are published; contact information, real posts, and real projects remain empty until supplied.
+- Owner-supplied biography and research interest are published; contact information, real notes, and real projects remain empty until supplied.
 
 See `docs/DECISIONS.md` for the latest scope decisions.

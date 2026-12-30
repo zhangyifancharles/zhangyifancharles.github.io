@@ -1,0 +1,9 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { formatPeriod } from '../lib/content';
+interface Props { entry: CollectionEntry<'projects'>; }
+const { data } = Astro.props.entry;
+const facts = [formatPeriod(data.started, data.ended), data.role, data.with.length > 0 && `with ${data.with.join(', ')}`].filter(Boolean);
+---
+<p class="entry-meta">{facts.join(' · ')}{data.demo && ' · Sample'}</p>
+{data.links.length > 0 && <p class="project-links">{data.links.map(({ label, url }) => <a href={url}>{label}</a>)}</p>}

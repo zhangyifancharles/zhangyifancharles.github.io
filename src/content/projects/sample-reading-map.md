@@ -1,12 +1,12 @@
 ---
 title: "A reading map"
 summary: "A sample project that connects questions, reading notes, and ideas worth returning to."
-slug: demo-reading-map
-date: 2026-10-18
-state: in-progress
-role: "Layout example"
-tags: ["Reading", "Notes", "Connections"]
-featured: true
+started: 2026-09
+role: "Design and writing"
+with: ["A collaborator"]
+links:
+  - label: Code
+    url: https://example.org/
 demo: true
 ---
 > This is a fictional project example for the local preview. It does not represent the site owner's work or accomplishments.
@@ -20,10 +20,6 @@ This example uses that question to introduce a project page. A real project woul
 ## The approach
 
 Describe how material is collected, how notes are organized, and how connections emerge between them.
-
-![A diagram connecting questions, reading, reflection, and notes](/images/project-map.svg)
-
-*An illustration of a possible structure, rather than a working product.*
 
 ## Contribution
 

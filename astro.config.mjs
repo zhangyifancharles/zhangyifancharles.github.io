@@ -7,12 +7,13 @@ import rehypeKatex from 'rehype-katex';
 import { deploymentLocation } from './scripts/deployment.mjs';
 import remarkSiteLinks from './scripts/remark-site-links.mjs';
 const location = deploymentLocation();
+const unlisted = ['404', 'about', 'new'].map((page) => `${location.base.replace(/\/$/, '')}/${page}`);
 export default defineConfig({
   ...location,
   output: 'static',
   devToolbar: { enabled: false },
   trailingSlash: 'always',
-  integrations: [sitemap({ filter: (page) => !new URL(page).pathname.match(/\/(404|about)\/?$/) })],
+  integrations: [sitemap({ filter: (page) => !unlisted.includes(new URL(page).pathname.replace(/\/$/, '')) })],
   markdown: {
     processor: unified({
       remarkPlugins: [remarkMath, [remarkSiteLinks, { base: location.base }]],

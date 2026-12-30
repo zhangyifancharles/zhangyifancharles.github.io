@@ -3,7 +3,7 @@ import profile from '../data/profile.json';
 import { href } from '../lib/links';
 const path = Astro.url.pathname;
 const isAbout = path === href() || path.startsWith(href('about/'));
-const isBlog = path.startsWith(href('writing/'));
+const isNotes = path.startsWith(href('notes/'));
 const isProject = path.startsWith(href('projects/'));
 const hasSocial = Boolean(profile.email || profile.github || profile.otherLinks.length);
 ---
@@ -11,7 +11,7 @@ const hasSocial = Boolean(profile.email || profile.github || profile.otherLinks.
   <a class="site-name" href={href()}>{profile.displayName}</a>
   <nav class="primary-nav" aria-label="Main navigation">
     <a href={href()} aria-current={isAbout ? 'page' : undefined}>About</a>
-    <a href={href('writing/')} aria-current={isBlog ? 'page' : undefined}>Blog</a>
+    <a href={href('notes/')} aria-current={isNotes ? 'page' : undefined}>Notes</a>
     <a href={href('projects/')} aria-current={isProject ? 'page' : undefined}>Projects</a>
   </nav>
   {hasSocial && <nav class="social-nav" aria-label="Contact and social links">

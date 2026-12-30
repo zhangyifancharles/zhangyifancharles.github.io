@@ -1,5 +1,23 @@
 # Website decisions
 
+## 2026-12-30 — Notes replaces Blog
+
+The owner is an undergraduate and wants the site to show ongoing thinking rather than a list of achievements. The owner proposed a library of small reactions to things learned, found that it overlapped with Blog, asked for the two to be merged, and asked for Projects to stay.
+
+- Replace Blog with Notes at `/notes/`. No post had been published under `/writing/`, so no article address breaks.
+- Use one format for short and long writing. A first line `# Title` makes a longer piece; everything else appears in full in the list.
+- Require no metadata. The file name supplies the date and the permanent address, so adding a title later never changes a link. In a trial, a source written as metadata stopped the whole site from building when a book title contained a colon; a last line of ordinary text avoids that.
+- Reject a file name without a date, with a message naming the file, rather than silently leaving the note out.
+- Drop the Research & technical / Notes & essays categories, separate summaries, covers, and the table of contents.
+- Keep the homepage a personal introduction, as decided on 2026-10-23, and add only one line for the latest note. It replaces the automatic links to the blog and projects, which the header already provides.
+- Describe a project by its period, role, collaborators, and links. Only projects with text get their own page.
+- Move the introduction from JSON to Markdown so it can contain links. The wording is unchanged; quotation marks are now typographic.
+- Add `/new/`, an unlisted shortcut that opens GitHub's editor on a new note.
+- Limit the small caption style to an italic line right below an image. It had also shrunk any paragraph containing a single italic phrase.
+- Show contact links in the header only.
+- Not adopted: another template, site search, comments, tags, dark mode, and page transitions.
+- Checked in the local preview. The test suite, Astro check, output checker, and production build were updated where needed but not run, per the owner's earlier instruction.
+
 ## 2026-12-30 — Small fixes after a full review
 
 The owner asked for the small issues found in a review to be fixed, and set content additions aside for now.

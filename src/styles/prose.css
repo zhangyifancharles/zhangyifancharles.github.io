@@ -12,7 +12,8 @@
 .prose blockquote { margin: 1.5em 0; padding-left: 20px; border-left: 2px solid #000; }
 .prose blockquote > :last-child { margin-bottom: 0; }
 .prose img { max-width: 100%; margin: 1.5em 0; }
-.prose p:has(> em:only-child) { font-size: 13px; }
+/* An italic line right below an image is its caption. */
+.prose p:has(> img) + p:has(> em:only-child) { font-size: 13px; }
 .prose code { font-family: var(--mono); font-size: .85em; }
 .prose pre { overflow-x: auto; padding: 16px; border: 1px solid var(--line); margin: 1.5em 0; font-size: 13px; line-height: 1.7; tab-size: 2; }
 .prose pre, .prose pre span { background: #fff !important; color: #000 !important; }

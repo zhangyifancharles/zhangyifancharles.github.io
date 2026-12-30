@@ -1,0 +1,20 @@
+---
+import { render } from 'astro:content';
+import type { getNotes } from '../lib/content';
+import { formatDate, isoDate, shortDate } from '../lib/content';
+import { href } from '../lib/links';
+interface Props { note: Awaited<ReturnType<typeof getNotes>>[number]; }
+const { note } = Astro.props;
+const Content = note.title ? undefined : (await render(note.entry)).Content;
+const url = href(`notes/${note.id}/`);
+---
+<article class="note-row">
+  <a class="note-date" href={url} aria-label={`Note from ${formatDate(note.date)}`}><time datetime={isoDate(note.date)}>{shortDate(note.date)}</time></a>
+  <div class="prose">
+    {Content ? <Content /> : <>
+      <h3 class="note-title"><a href={url}>{note.title}</a></h3>
+      <p>{note.excerpt}</p>
+    </>}
+    {note.entry.data.demo && <p class="demo-tag">Sample</p>}
+  </div>
+</article>

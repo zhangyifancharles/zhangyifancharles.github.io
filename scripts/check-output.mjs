@@ -3,7 +3,7 @@ import path from 'node:path';
 import { parseHTML } from 'linkedom';
 import { parse as parseYAML } from 'yaml';
 import { deploymentLocation } from './deployment.mjs';
-import { selectEntries } from '../src/lib/publishing.mjs';
+import { isVisible } from '../src/lib/publishing.mjs';
 
 const root = path.resolve('dist');
 const location = deploymentLocation();
@@ -51,28 +51,18 @@ for (const [file, document] of documents) {
     } catch { errors.push(`Broken internal resource: ${value} in ${relative}`); }
   }
 }
-for (const collection of ['writing', 'projects']) {
-  const sourceFiles = (await walk(path.resolve('src/content', collection))).filter((file) => file.endsWith('.md'));
-  const entries = await Promise.all(sourceFiles.map(async (file) => {
-    const source = await readFile(file, 'utf8');
-    const frontmatter = source.match(/^---\s*\n([\s\S]*?)\n---/);
-    if (!frontmatter) throw new Error(`Missing frontmatter: ${file}`);
-    return { data: parseYAML(frontmatter[1]) };
-  }));
-  const published = selectEntries(entries);
-  const allowed = new Set(published.map((entry) => entry.data.slug));
-  for (const entry of entries) {
-    const output = path.join(root, collection, entry.data.slug, 'index.html');
-    const exists = files.includes(output);
-    if (exists !== allowed.has(entry.data.slug)) errors.push(`Publication boundary failed: ${collection}/${entry.data.slug}`);
-  }
-  const archiveExists = files.includes(path.join(root, collection, 'index.html'));
-  if (!archiveExists) errors.push(`Missing archive: ${collection}`);
-  const rss = await readFile(path.join(root, 'rss.xml'), 'utf8');
-  const sitemapFiles = files.filter((file) => /sitemap.*\.xml$/.test(file));
-  const sitemap = (await Promise.all(sitemapFiles.map((file) => readFile(file, 'utf8')))).join('\n');
-  for (const entry of entries.filter((entry) => !allowed.has(entry.data.slug))) {
-    if (rss.includes(entry.data.slug) || sitemap.includes(entry.data.slug)) errors.push(`Hidden content leaked into RSS/sitemap: ${entry.data.slug}`);
+const rss = await readFile(path.join(root, 'rss.xml'), 'utf8');
+const sitemap = (await Promise.all(files.filter((file) => /sitemap.*\.xml$/.test(file)).map((file) => readFile(file, 'utf8')))).join('\n');
+for (const collection of ['notes', 'projects']) {
+  if (!files.includes(path.join(root, collection, 'index.html'))) errors.push(`Missing archive: ${collection}`);
+  const sources = (await readdir(path.resolve('src/content', collection))).filter((file) => file.endsWith('.md'));
+  for (const file of sources) {
+    const id = file.slice(0, -3);
+    const [, metadata = '', body] = (await readFile(path.resolve('src/content', collection, file), 'utf8')).match(/^(?:---\s*\n([\s\S]*?)\n---)?([\s\S]*)$/);
+    const visible = isVisible(parseYAML(metadata) ?? {});
+    const expected = visible && (collection === 'notes' || Boolean(body.trim()));
+    if (files.includes(path.join(root, collection, id, 'index.html')) !== expected) errors.push(`Publication boundary failed: ${collection}/${id}`);
+    if (!visible && (rss.includes(id) || sitemap.includes(id))) errors.push(`Hidden content leaked into RSS/sitemap: ${id}`);
   }
 }
 if (errors.length) { console.error(errors.map((error) => `✗ ${error}`).join('\n')); process.exitCode = 1; }

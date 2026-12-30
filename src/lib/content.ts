@@ -1,18 +1,28 @@
 import { getCollection } from 'astro:content';
-import { selectEntries, selectFeatured } from './publishing.mjs';
+import { parseNote } from './notes.mjs';
+import { isVisible } from './publishing.mjs';
 
 export const isPreview = import.meta.env.DEV;
-export async function getArticles(options: { publishedOnly?: boolean } = {}) {
-  const entries = await getCollection('writing');
-  return selectEntries(entries, { preview: isPreview && !options.publishedOnly });
+
+/** Newest first. File names sort by date and time. */
+export async function getNotes(options: { publishedOnly?: boolean } = {}) {
+  const preview = isPreview && !options.publishedOnly;
+  const entries = await getCollection('notes', ({ data }) => isVisible(data, { preview }));
+  return entries.map((entry) => ({ entry, ...parseNote(entry.id, entry.body) })).sort((a, b) => (a.id < b.id ? 1 : -1));
 }
-export async function getProjects(options: { publishedOnly?: boolean } = {}) {
-  const entries = await getCollection('projects');
-  return selectEntries(entries, { preview: isPreview && !options.publishedOnly });
+/** Most recently started first. */
+export async function getProjects() {
+  const entries = await getCollection('projects', ({ data }) => isVisible(data, { preview: isPreview }));
+  return entries
+    .map((entry) => ({ entry, hasPage: Boolean(entry.body?.trim()) }))
+    .sort((a, b) => b.entry.data.started.localeCompare(a.entry.data.started) || a.entry.id.localeCompare(b.entry.id));
 }
-export { selectFeatured };
-export function formatDate(date: Date) {
-  return new Intl.DateTimeFormat('en-US', { timeZone: 'UTC', year: 'numeric', month: 'long', day: 'numeric' }).format(date);
+
+const format = (date: Date, options: Intl.DateTimeFormatOptions) => new Intl.DateTimeFormat('en-US', { timeZone: 'UTC', ...options }).format(date);
+export const formatDate = (date: Date) => format(date, { year: 'numeric', month: 'long', day: 'numeric' });
+export const shortDate = (date: Date) => format(date, { month: 'short', day: 'numeric' });
+export const isoDate = (date: Date) => date.toISOString().slice(0, 10);
+export function formatPeriod(started: string, ended?: string) {
+  const month = (value: string) => format(new Date(`${value}-01T00:00:00Z`), { year: 'numeric', month: 'short' });
+  return started === ended ? month(started) : `${month(started)} – ${ended ? month(ended) : 'present'}`;
 }
-export function isoDate(date: Date) { return date.toISOString().slice(0, 10); }
-export function category(kind: string) { return kind === 'technical' ? 'Research & technical' : 'Notes & essays'; }
