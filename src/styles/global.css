@@ -54,7 +54,8 @@ svg { max-width: 100%; }
 .site-name { justify-self: start; font-size: 18px; }
 .primary-nav { display: flex; justify-content: center; gap: 42px; font-size: 16px; }
 .social-nav { justify-self: end; display: flex; gap: 20px; font-size: 14px; }
-.profile-content { position: relative; }
+/* The portrait hangs beside the column; in narrower windows the pair moves left so both stay in view. */
+.profile-content { position: relative; left: min(0px, 50vw - 589px); }
 .profile-portrait {
   position: absolute;
   top: 0;
@@ -67,7 +68,7 @@ svg { max-width: 100%; }
 .profile-content p { margin: 0 0 17px; }
 .profile-content ul { margin: 0 0 17px; padding-left: 22px; }
 .profile-content li { margin-bottom: 8px; }
-.latest-note { padding-top: 14px; }
+.latest-notes { padding-top: 14px; }
 .page-content { min-height: 240px; }
 .page-heading { display: flex; justify-content: space-between; align-items: baseline; }
 .entry-meta { color: var(--quiet); font-size: 14px; line-height: 1.55; margin-bottom: 14px; }
@@ -117,12 +118,14 @@ svg { max-width: 100%; }
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; }
 }
-/* The portrait sits outside the 650px column; below this width the text flows around it instead. */
-@media (max-width: 1150px) {
-  .profile-portrait { position: relative; left: auto; float: right; width: 170px; margin: 0 0 16px 32px; }
+/* Below this width the portrait takes the right side of the column, and then the top. */
+@media (max-width: 960px) {
+  .profile-content { left: 0; padding-right: 200px; }
+  .profile-portrait { left: auto; right: 0; width: 164px; }
 }
-@media (max-width: 560px) {
-  .profile-portrait { float: none; width: 140px; margin: 0 0 24px; }
+@media (max-width: 640px) {
+  .profile-content { padding-right: 0; }
+  .profile-portrait { position: relative; width: 140px; margin-bottom: 24px; }
 }
 /* Let the navigation wrap under the name instead of overlapping it. */
 @media (max-width: 760px) {

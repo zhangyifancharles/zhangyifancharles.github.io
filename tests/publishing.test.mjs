@@ -38,6 +38,15 @@ test('long openings are cut at a whole word', () => {
   assert.ok(excerpt.length <= 141);
   assert.match(excerpt, /word…$/);
 });
+test('a note is named by its title, or by its first line as typed', () => {
+  const label = (body) => parseNote('2026-12-30', body).label;
+  assert.equal(label('# A title\n\nText.'), 'A title');
+  assert.equal(label(composeNote({ text: 'the key to understand Z-score:\nthe normal curve is a density function.' })), 'the key to understand Z-score');
+  assert.equal(label('One thought wrapped\nin the file.'), 'One thought wrapped in the file');
+  assert.ok(label('word '.repeat(80)).length <= 71);
+  assert.equal(label('1. Always ask: of what?  \n   Then more.\n2. Next.'), 'Always ask: of what?');
+  assert.equal(label(''), '');
+});
 test('an empty or image-only note has an empty excerpt', () => {
   assert.equal(parseNote('2026-12-30', '').excerpt, '');
   assert.equal(parseNote('2026-12-30', '![A chart](./chart.png)').excerpt, '');

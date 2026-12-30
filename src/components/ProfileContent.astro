@@ -1,9 +1,7 @@
 ---
 import { Content } from '../content/about.md';
 import profile from '../data/profile.json';
-import { formatDate, getNotes, shortDate } from '../lib/content';
 import { href } from '../lib/links';
-const [latest] = await getNotes();
 ---
 <article class="shell profile-content">
   {profile.portrait && <div class="profile-portrait">
@@ -15,5 +13,5 @@ const [latest] = await getNotes();
     </svg>
   </div>}
   <Content />
-  {latest && <p class="latest-note">Latest note, {shortDate(latest.date)}: <a href={href(`notes/${latest.id}/`)}>{latest.title || latest.excerpt || formatDate(latest.date)}</a></p>}
+  <p class="latest-notes"><a href={href('notes/')}>Latest notes →</a></p>
 </article>

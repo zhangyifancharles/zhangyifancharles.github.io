@@ -1,5 +1,13 @@
 # Website decisions
 
+## 2026-12-30 — A calmer homepage
+
+The owner found the latest note at the end of the homepage too long, and chose a plain link over a shorter version.
+
+- End the homepage with the link "Latest notes →" to the Notes page. It shows no note text, so the homepage stays an introduction.
+- Name a note in the links between notes by its title or its first line as typed.
+- Keep the text in one even column beside the portrait. Text flowing around the drawing broke lines at uneven widths, so this replaces the earlier choice for medium windows.
+
 ## 2026-12-30 — Illustrated portrait
 
 - Replace the photograph with a drawing the owner made with an image tool and chose: the owner in the racing jacket, standing beside Snoopy. The owner asked to keep Snoopy after being told that the character is protected by copyright.

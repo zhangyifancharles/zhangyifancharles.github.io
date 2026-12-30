@@ -15,6 +15,7 @@ function plainText(markdown) {
     .replace(/!\[[^\]]*\]\([^)]*\)/g, '')
     .replace(/\[([^\]]+)\]\([^)]*\)/g, '$1')
     .replace(/^>\s?/gm, '')
+    .replace(/^\s*(?:[-*+]|\d+[.)])\s+/gm, '')
     .replace(/(?<!\\)[*`~]|\b_|_\b/g, '')
     .replace(/\\([^\w\s])/g, '$1')
     .replace(/\s+/g, ' ')
@@ -30,6 +31,11 @@ function shorten(text, limit = 140) {
   return `${sentence.slice(0, limit).replace(/\s+\S*$/, '')}…`;
 }
 
+/** A few words that stand for the note in a link: its title, or the first line as typed.
+ * @param {string} opening
+ */
+const firstLine = (opening) => shorten(plainText(opening.split(/(?: {2,}|\\)\r?\n/)[0]), 70).replace(/[\s:;,.–—-]+$/, '');
+
 /** A first line "# Title" makes a longer piece; anything else is a short note.
  * @param {string} id
  * @param {string} [body]
@@ -39,7 +45,8 @@ export function parseNote(id, body = '') {
   const heading = text.match(/^# +(.+)/);
   const paragraphs = (heading ? text.slice(heading[0].length) : text).split(/\r?\n\s*\n/).map((block) => block.trim());
   const opening = paragraphs.find((block) => block && !/^(#|!\[|```|\$\$|\||<)/.test(block)) ?? '';
-  return { id, date: noteDate(id), title: heading ? plainText(heading[1]) : undefined, excerpt: shorten(plainText(opening)) };
+  const title = heading ? plainText(heading[1]) : undefined;
+  return { id, date: noteDate(id), title, label: title || firstLine(opening), excerpt: shorten(plainText(opening)) };
 }
 
 const two = (/** @type {number} */ value) => String(value).padStart(2, '0');
