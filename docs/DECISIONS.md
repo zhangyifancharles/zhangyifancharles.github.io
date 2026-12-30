@@ -2,7 +2,8 @@
 
 ## 2026-12-30 — Contact links
 
-- Show Email and GitHub in the footer of every page, as text links. Hovering over Email shows the address. No phone number or messaging account is published.
+- Show the email address and GitHub in the footer of every page, as text links. The address is written out so that people who use webmail can copy it. No phone number or messaging account is published.
+- Align the footer with the left edge of the text on every page instead of centering it, so the introduction, the notes link, and the contact links share one line.
 - Do not put them in the header: with the name and navigation it would hold six or more links, and narrow windows would need a different place for them. The footer is the same on every screen and follows the introduction on the homepage.
 - Drop the footer's Home link, which repeats the name and About in the header, and the RSS link, which few visitors would recognize. The feed itself stays, and feed readers still find it from the page's address.
 

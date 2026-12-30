@@ -3,7 +3,7 @@ import profile from '../data/profile.json';
 const { email, github, otherLinks }: { email: string; github: string; otherLinks: { label: string; url: string }[] } = profile;
 ---
 {(email || github || otherLinks.length > 0) && <footer class="site-footer shell">
-  {email && <a href={`mailto:${email}`} title={email}>Email</a>}
+  {email && <a href={`mailto:${email}`}>{email}</a>}
   {github && <a href={github} rel="me">GitHub</a>}
   {otherLinks.map(({ label, url }) => <a href={url} rel="me">{label}</a>)}
 </footer>}
