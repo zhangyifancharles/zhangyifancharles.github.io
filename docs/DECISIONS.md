@@ -11,6 +11,7 @@
 
 - Use the owner's own wording: Peking University first, then the double degree program at SILS, Waseda University.
 - Say "My ambition is to" and join it with the paragraph on problems and ideas. End that paragraph with the wish to tackle such problems by working across disciplines, in place of the line about disciplinary boundaries. The list of interests is unchanged. The owner turned down a version built around research questions as too academic for an undergraduate.
+- Add the owner's paragraph on what the notes are, with light grammar edits, right before the link to them.
 
 ## 2026-12-30 — A calmer homepage
 

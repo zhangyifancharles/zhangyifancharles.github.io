@@ -13,3 +13,5 @@ Here's what I'm curious about right now:
 - AI alignment and global governance.
 - Risk perception and decision-making.
 - Urban studies.
+
+I'm now using this website to write down the odd ideas I have while studying and doing research. They may be feelings about studying, the key to something that confused me a lot, or just some views. I'd like to share this joy with you.

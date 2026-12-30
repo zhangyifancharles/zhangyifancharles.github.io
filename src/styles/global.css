@@ -67,7 +67,6 @@ svg { max-width: 100%; }
 .profile-content p { margin: 0 0 17px; }
 .profile-content ul { margin: 0 0 17px; padding-left: 22px; }
 .profile-content li { margin-bottom: 8px; }
-.latest-notes { padding-top: 14px; }
 .page-content { min-height: 240px; }
 .page-heading { display: flex; justify-content: space-between; align-items: baseline; }
 .entry-meta { color: var(--quiet); font-size: 14px; line-height: 1.55; margin-bottom: 14px; }
