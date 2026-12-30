@@ -18,6 +18,7 @@ What was chosen and why. Earlier versions and the full log are in this file's Gi
 
 - **White, black, one gray, one serif family.** Colored, illustrated, and card-based versions were rejected as too decorated.
 - **Local fonts.** Georgia and Times need no download and no request to another company.
+- **Only links within text are underlined.** With a line under every link, none stood out. Links that stand alone are clear from their place or an arrow, and show the line on hover. On the Projects page the arrow marks which projects can be opened.
 - **Liveliness from small movements.** A blink, a sliding menu line, and the browser's own page transitions. All are off for visitors who prefer reduced motion.
 - **One layout that adapts.** Narrow windows and phones are supported without a separate mobile design.
 
