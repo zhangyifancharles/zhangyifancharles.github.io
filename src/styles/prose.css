@@ -1,4 +1,4 @@
-.prose { font-size: 17px; line-height: 1.6; overflow-wrap: anywhere; }
+.prose { font-size: 17px; line-height: 1.6; overflow-wrap: break-word; }
 .prose > :first-child { margin-top: 0; }
 .prose p { margin-bottom: 1.2em; }
 .prose h2 { font-size: 21px; margin: 1.8em 0 .7em; scroll-margin-top: 24px; }

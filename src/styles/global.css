@@ -3,6 +3,7 @@
 :root {
   color-scheme: light;
   --line: #ddd;
+  --quiet: #666;
   --serif: Georgia, 'Times New Roman', serif;
   --mono: 'SFMono-Regular', Consolas, monospace;
 }
@@ -19,12 +20,15 @@ body {
   font: 17px/1.55 var(--serif);
   -webkit-font-smoothing: antialiased;
 }
-a { color: #000; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
-a:hover { text-decoration-thickness: 2px; }
+::selection { background: #000; color: #fff; }
+a { color: #000; text-decoration: underline #aaa 1px; text-underline-offset: 3px; transition: color .15s, text-decoration-color .15s; }
+a:hover { text-decoration-color: currentColor; }
 a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px solid #000; outline-offset: 4px; }
 main:focus { outline: none; }
 button, summary { font: inherit; color: inherit; }
 h1, h2, h3, p { margin-top: 0; }
+h1, h2, h3 { text-wrap: balance; }
+p, li { text-wrap: pretty; }
 h1 { font-size: 25px; line-height: 1.4; margin-bottom: 22px; font-weight: 400; }
 h2 { font-size: 20px; line-height: 1.4; margin-bottom: 17px; font-weight: 400; }
 h3 { font-size: 17px; line-height: 1.55; font-weight: 400; }
@@ -44,7 +48,9 @@ svg { max-width: 100%; }
   align-items: baseline;
 }
 .site-header a { text-decoration: none; }
-.site-header a:hover, .site-header a[aria-current='page'] { text-decoration: underline; text-underline-offset: 6px; }
+.site-header nav a { position: relative; }
+.site-header nav a::after { content: ''; position: absolute; inset: auto 0 -4px; height: 1px; background: #000; transform: scaleX(0); transform-origin: left; transition: transform .25s ease; }
+.site-header nav a:hover::after, .site-header nav a[aria-current='page']::after { transform: none; }
 .site-name { justify-self: start; font-size: 18px; }
 .primary-nav { display: flex; justify-content: center; gap: 42px; font-size: 16px; }
 .social-nav { justify-self: end; display: flex; gap: 20px; font-size: 14px; }
@@ -61,23 +67,52 @@ svg { max-width: 100%; }
 .profile-content p { margin: 0 0 17px; }
 .profile-content ul { margin: 0 0 17px; padding-left: 22px; }
 .profile-content li { margin-bottom: 8px; }
+.latest-note { padding-top: 14px; }
 .page-content { min-height: 240px; }
-.note-year > h2 { margin: 30px 0 14px; }
-.entry-meta { font-size: 14px; line-height: 1.55; margin-bottom: 17px; }
-.back-link { display: inline-block; font-size: 14px; margin-bottom: 24px; }
-.note-row { display: grid; grid-template-columns: 72px minmax(0, 1fr); align-items: baseline; gap: 20px; margin-bottom: 26px; }
-.note-date { font-size: 14px; text-decoration: none; white-space: nowrap; }
-.note-date:hover { text-decoration: underline; }
-.note-row .prose > p { margin-bottom: .6em; }
+.page-heading { display: flex; justify-content: space-between; align-items: baseline; }
+.entry-meta { color: var(--quiet); font-size: 14px; line-height: 1.55; margin-bottom: 14px; }
+.back-link, .owner-link { font-size: 14px; }
+.back-link { margin-bottom: 30px; }
+.note-year { margin-bottom: 44px; }
+.note-year > h2 { font-size: 17px; line-height: 1.55; margin-bottom: 12px; }
+.note-row { display: grid; grid-template-columns: 72px minmax(0, 1fr); align-items: baseline; gap: 20px; margin-bottom: 34px; }
+.note-date { color: var(--quiet); font-size: 14px; text-decoration-color: transparent; white-space: nowrap; }
+.note-date:hover, .note-row:hover .note-date { color: #000; }
+.note-date:hover { text-decoration-color: currentColor; }
+.note-row .prose > p { margin-bottom: .5em; }
 .note-row .prose > :last-child { margin-bottom: 0; }
-.prose .note-title { font-size: 17px; font-weight: 400; margin: 0 0 4px; }
-.prose .demo-tag { font-size: 12px; }
+.prose .note-title { width: fit-content; font-size: 20px; font-weight: 400; line-height: 1.35; margin: 0 0 5px; }
+.prose .note-source { color: var(--quiet); font-size: 15px; font-style: italic; }
+.prose .demo-tag { color: var(--quiet); font-size: 12px; }
+.prose > h1:first-child { width: fit-content; font-size: 30px; line-height: 1.25; margin-bottom: 26px; }
+.note-short { font-size: 21px; line-height: 1.55; }
+.more-notes { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; margin-top: 72px; padding-top: 18px; border-top: 1px solid var(--line); font-size: 15px; }
+.more-notes a { overflow: hidden; text-decoration-color: transparent; text-overflow: ellipsis; white-space: nowrap; }
+.more-notes a:hover { text-decoration-color: currentColor; }
+.more-notes span { display: block; color: var(--quiet); font-size: 13px; }
+.more-notes .newer { grid-column: 2; text-align: right; }
 .project-row { margin-bottom: 34px; }
-.project-row h2 { font-size: 18px; margin-bottom: 4px; }
+.project-row h2 { font-size: 20px; line-height: 1.35; margin-bottom: 5px; }
 .project-row p { margin-bottom: 4px; }
 .project-links { display: flex; flex-wrap: wrap; gap: 4px 20px; font-size: 14px; }
 .site-footer { display: flex; justify-content: center; gap: 24px; margin-top: 50px; font-size: 13px; }
 
+/* In wide windows the year hangs beside its notes and stays in view while they scroll. */
+@media (min-width: 1066px) {
+  .note-year > h2 { position: sticky; top: 28px; width: 72px; height: 0; margin: 0 0 0 -92px; }
+}
+/* Moving between pages: a short fade, a sliding menu line, and titles that travel to their page. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  ::view-transition-old(root), ::view-transition-new(root) { animation-duration: .2s; }
+  ::view-transition-group(*) { animation-duration: .3s; }
+  .site-header { view-transition-name: header; }
+  .site-header nav a[aria-current='page']::after { view-transition-name: menu-line; }
+  .note-title, .prose > h1:first-child { view-transition-name: var(--name); }
+}
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+}
 /* The portrait sits outside the 650px column; below this width it no longer fits beside it. */
 @media (max-width: 1065px) {
   .profile-portrait { position: static; margin-bottom: 24px; }
@@ -90,7 +125,7 @@ svg { max-width: 100%; }
 }
 
 @media print {
-  .site-header, .site-footer, .skip-link, .back-link { display: none; }
+  .site-header, .site-footer, .skip-link, .back-link, .more-notes { display: none; }
   .shell { width: 100%; }
   body { padding: 0; font-size: 12pt; }
 }

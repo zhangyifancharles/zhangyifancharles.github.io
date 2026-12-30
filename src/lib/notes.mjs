@@ -42,13 +42,15 @@ export function parseNote(id, body = '') {
   return { id, date: noteDate(id), title: heading ? plainText(heading[1]) : undefined, excerpt: shorten(plainText(opening)) };
 }
 
-/** A note's file name, from the writer's local time.
+const two = (/** @type {number} */ value) => String(value).padStart(2, '0');
+/** The writer's local day, as YYYY-MM-DD.
  * @param {Date} now
  */
-export function noteId(now) {
-  const two = (/** @type {number} */ value) => String(value).padStart(2, '0');
-  return `${now.getFullYear()}-${two(now.getMonth() + 1)}-${two(now.getDate())}-${two(now.getHours())}${two(now.getMinutes())}`;
-}
+export const localDay = (now) => `${now.getFullYear()}-${two(now.getMonth() + 1)}-${two(now.getDate())}`;
+/** A new note's file name: the chosen day, then the time of writing.
+ * @param {Date} now
+ */
+export const noteId = (now, day = localDay(now)) => `${day}-${two(now.getHours())}${two(now.getMinutes())}`;
 
 /** Turn what was typed on the writing page into a note file that reads the same way on the site.
  * @param {{ text: string, title?: string, source?: string }} note
@@ -64,4 +66,14 @@ export function composeNote({ text, title = '', source = '' }) {
   const parts = [oneLine(title) && `# ${oneLine(title)}`, body, from && `— from ${from}`].filter(Boolean);
   // Prices such as "$5 to $10" are not formulas; code and real formulas stay as typed.
   return `${parts.join('\n\n').replace(/(```[\s\S]*?```|`[^`]*`|\\.|\$\$[\s\S]*?\$\$|\$(?=[^\s$])[^$\n]*(?<=[^\s$])\$(?!\d))|\$/g, (_, kept) => kept ?? '\\$')}\n`;
+}
+
+/** The reverse of composeNote, for editing. Returns undefined for a hand-written file it could not put back unchanged.
+ * @param {string} file
+ */
+export function splitNote(file) {
+  const [, title = '', body, source = ''] = file.match(/^(?:# (.+)\n\n)?([\s\S]*?)(?:\n\n— from (.+))?\n*$/) ?? [];
+  const typed = (/** @type {string} */ value) => value.replace(/ {2}\n/g, '\n').replace(/\\\$/g, '$').replace(/^\\(?=---|\+\+\+)/, '');
+  const note = { title: typed(title), text: typed(body ?? ''), source: typed(source) };
+  return composeNote(note) === file ? note : undefined;
 }

@@ -6,7 +6,7 @@ Live website: https://zhangyifancharles.github.io/
 
 Source repository: https://github.com/zhangyifancharles/zhangyifancharles.github.io
 
-The design uses a pure white background, black text, serif typography, and a centered 650px reading column. The header places the name on the left, About / Notes / Projects in the center, and configured contact links on the right. The homepage is a personal introduction followed by one line linking to the latest note. There are no decorative illustrations, cards, promotional headings, or colored accents.
+The design uses a pure white background, black text, serif typography, and a centered 650px reading column. Gray is used only for dates, sources, and other small details. The header places the name on the left, About / Notes / Projects in the center, and configured contact links on the right. The homepage is a personal introduction followed by one line linking to the latest note. There are no decorative illustrations, cards, promotional headings, or colored accents.
 
 ## Local development
 
@@ -21,9 +21,9 @@ Open `http://127.0.0.1:4321/`. If running from an agent environment that backgro
 
 ## Write a note
 
-Open https://zhangyifancharles.github.io/new/, type, and press **Publish** (or ⌘ Enter). The note is live in about a minute. Only the text is required. Unfinished text is kept in the browser until it is published.
+Open https://zhangyifancharles.github.io/new/, type, and press **Publish** (or ⌘ Enter). The page reports when the website has been updated, usually within a minute. Only the text is required; the date starts as today and can be set to an earlier day. Unfinished text is kept in the browser until it is published.
 
-The first time, the page explains how to create a GitHub key and connect the browser. Give the key access to this repository only. It is stored in that browser, sent only to GitHub, and never added to the repository; anyone using that browser profile can publish. Keys last up to a year; when one expires, the page asks for a new one. A connected browser also shows a “New note” link on the Notes page. The writing page itself is public but does nothing without a key, and is not listed for search engines.
+The first time, the page explains how to create a GitHub key and connect the browser. Give the key access to this repository only. It is stored in that browser, sent only to GitHub, and never added to the repository; anyone using that browser profile can publish. Keys last up to a year; when one expires, the page asks for a new one. A connected browser also shows a “New note” link on the Notes page and an “Edit” link on each note, where it can be changed, moved to another date, or deleted. Moving a note to another date also changes its address. The writing page itself is public but does nothing without a key, and is not listed for search engines.
 
 ### Note files
 
@@ -42,7 +42,7 @@ Two or three sentences, whatever I noticed.
 - No metadata is needed. The date, the order, and the permanent address `/notes/2026-12-30-1412/` all come from the file name. `2026-12-30.md` also works.
 - A note without a title appears in full in the list.
 - To turn it into a longer piece, make the first line `# A title`. The list then shows the title and the first sentence, and the address stays the same.
-- Name the source on the last line if there is one. It is ordinary text, so colons and quotation marks are safe.
+- Name the source on the last line if there is one. It is ordinary text, so colons and quotation marks are safe. A last line that begins with `— ` is set smaller and in italics.
 - Markdown, footnotes, code, and `$math$` work. Put an image beside the note and write `![What it shows](./chart.png)`. An italic line right below an image becomes its caption.
 
 This repository is public, and deleted text stays in its history. Keep private thoughts and drafts elsewhere.

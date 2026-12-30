@@ -1,0 +1,6 @@
+---
+// Shown only in a browser that is connected on the writing page.
+interface Props { href: string; }
+---
+<a class="owner-link" href={Astro.props.href} hidden><slot /></a>
+<script is:inline>try { document.currentScript.previousElementSibling.hidden = !localStorage.getItem('note-key'); } catch {}</script>

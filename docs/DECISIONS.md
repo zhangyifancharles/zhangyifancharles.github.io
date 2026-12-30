@@ -1,5 +1,17 @@
 # Website decisions
 
+## 2026-12-30 — Dates, editing, and a clearer, livelier design
+
+The owner asked to set a note's date and for a design that is more beautiful, lively, clear, and natural. Decoration, illustrations, cards, and color were rejected earlier, so the change comes from hierarchy, spacing, and small movements.
+
+- Let the writing page set an earlier date, and change, move, or delete a published note. It is laid out like a published note and reports when the website has been updated.
+- Add one gray, for dates, sources, and other small details. Reading text, titles, and links stay black.
+- Set longer pieces apart with a larger title, and the source line with small italics.
+- In wide windows, hang the year beside its notes, like the portrait beside the introduction, and keep it in view while scrolling.
+- Show a short note in larger type on its own page, and link to the earlier and later note.
+- Use the browser's own page transitions: a short fade, a menu line that slides to the current page, and titles that travel from the list to their page. This replaces the earlier decision against transitions; it needs no script, and is off for visitors who prefer reduced motion.
+- Stop splitting words inside table cells.
+
 ## 2026-12-30 — Write notes on the website itself
 
 The owner asked to add notes directly on the site, from a computer rather than a phone.

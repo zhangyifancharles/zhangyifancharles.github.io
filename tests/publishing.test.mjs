@@ -1,7 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import remarkNoteSource from '../scripts/remark-note-source.mjs';
 import { isVisible } from '../src/lib/publishing.mjs';
-import { composeNote, noteDate, noteId, parseNote } from '../src/lib/notes.mjs';
+import { composeNote, noteDate, noteId, parseNote, splitNote } from '../src/lib/notes.mjs';
 
 test('production excludes both drafts and samples', () => {
   assert.equal(isVisible({}), true);
@@ -55,4 +56,26 @@ test('typed text is not mistaken for metadata or formulas', () => {
   assert.equal(composeNote({ text: 'From $5 to $10, $5-$10.' }), 'From \\$5 to \\$10, \\$5-\\$10.\n');
   assert.equal(composeNote({ text: 'Keep $x^2$, \\$5, and `$ code`.' }), 'Keep $x^2$, \\$5, and `$ code`.\n');
   assert.equal(parseNote('2026-01-02', composeNote({ text: 'Text.', title: 'Why $20 matters' })).title, 'Why $20 matters');
+});
+test('the writer can choose another day', () => {
+  assert.equal(noteId(new Date(2026, 11, 30, 9, 5), '2026-11-02'), '2026-11-02-0905');
+});
+test('a published note opens for editing as it was typed', () => {
+  for (const note of [
+    { title: 'Why $20 matters', text: 'One.\nTwo.\n\n- a\n- b', source: 'Bowling Alone: a seminar' },
+    { title: '', text: '---\nFrom $5 to $10, and $x^2$.', source: '' },
+  ]) assert.deepEqual(splitNote(composeNote(note)), note);
+});
+test('a hand-written note that cannot be put back unchanged is left as it is', () => {
+  assert.equal(splitNote('Wrapped\nby hand.\n'), undefined);
+  assert.equal(splitNote('---\ndemo: true\n---\nText.\n'), undefined);
+});
+test('only a closing source line is marked', () => {
+  const paragraph = (value) => ({ type: 'paragraph', children: [{ type: 'text', value }] });
+  const tree = { children: [paragraph('— an opening dash'), paragraph('Text.'), paragraph('— from a class')] };
+  remarkNoteSource()(tree);
+  assert.deepEqual(tree.children.map((node) => Boolean(node.data)), [false, false, true]);
+  const single = { children: [paragraph('— from a class')] };
+  remarkNoteSource()(single);
+  assert.equal(single.children[0].data, undefined);
 });
