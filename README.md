@@ -73,7 +73,7 @@ The introduction is `src/content/about.md`, in Markdown, so it can hold links. I
 
 `src/data/profile.json` holds the name, the site description, the portrait, the repository, the anonymous GitHub address used to sign published notes (`commitEmail`), and the contact links shown at the right of the header (`email`, `github`, `otherLinks`). Empty contact fields are omitted.
 
-The portrait is displayed at the right of the introduction, and above it in windows up to 1065px wide. The published JPEG is cropped, resized to 640 × 800, and saved without original camera metadata; the original photo is preserved outside the repository. Typography uses local Georgia / Times fonts without external font requests. The link preview image is `public/images/social-card.png`, exported from the SVG beside it.
+The portrait is a drawing of the owner and Snoopy, shown at the right of the introduction. In windows up to 1150px wide the text flows around it, and up to 560px wide it sits above the text. It blinks now and then, and when the pointer is over it; the closed eyes are drawn in `src/components/ProfileContent.astro` in the coordinates of the original 2000px drawing, so a new picture needs new coordinates or no blink. The tab icon `public/favicon.png` is the face from the same drawing. Keep the original drawing outside the repository. Typography uses local Georgia / Times fonts without external font requests. The link preview image is `public/images/social-card.png`, exported from the SVG beside it.
 
 ## Samples and drafts
 

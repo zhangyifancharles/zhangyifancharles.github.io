@@ -1,5 +1,13 @@
 # Website decisions
 
+## 2026-12-30 — Illustrated portrait
+
+- Replace the photograph with a drawing the owner made with an image tool and chose: the owner in the racing jacket, standing beside Snoopy. The owner asked to keep Snoopy after being told that the character is protected by copyright.
+- Show the whole figure at 200px wide beside the introduction, level with the greeting. It is the only color on the page.
+- Let the text flow around the drawing in medium windows instead of placing it above the text.
+- Add one small movement: an occasional blink, and two blinks when the pointer is over the drawing. It is off for visitors who prefer reduced motion.
+- Use the face from the drawing as the tab icon in place of the black dot, and remove the photograph from the published files.
+
 ## 2026-12-30 — Dates, editing, and a clearer, livelier design
 
 The owner asked to set a note's date and for a design that is more beautiful, lively, clear, and natural. Decoration, illustrations, cards, and color were rejected earlier, so the change comes from hierarchy, spacing, and small movements.

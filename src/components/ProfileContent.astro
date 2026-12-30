@@ -6,14 +6,14 @@ import { href } from '../lib/links';
 const [latest] = await getNotes();
 ---
 <article class="shell profile-content">
-  {profile.portrait && <img
-    class="profile-portrait"
-    src={href(profile.portrait)}
-    alt={`Portrait of ${profile.displayName}`}
-    width="640"
-    height="800"
-    decoding="async"
-  />}
+  {profile.portrait && <div class="profile-portrait">
+    <img src={href(profile.portrait)} alt={`Drawing of ${profile.displayName} standing beside Snoopy`} width="620" height="886" decoding="async" />
+    {/* Closed eyes, in the coordinates of the original 2000px drawing. */}
+    <svg viewBox="395 148 1240 1772" aria-hidden="true">
+      <path d="M810,347a27,15 0 1 0 54,0a27,15 0 1 0-54,0M917,349a27,15 0 1 0 54,0a27,15 0 1 0-54,0" fill="#f9cdaa" />
+      <path d="M815,345Q837,361 860,345M922,347Q944,363 967,347" fill="none" stroke="#0a0a0a" stroke-width="5" stroke-linecap="round" />
+    </svg>
+  </div>}
   <Content />
   {latest && <p class="latest-note">Latest note, {shortDate(latest.date)}: <a href={href(`notes/${latest.id}/`)}>{latest.title || latest.excerpt || formatDate(latest.date)}</a></p>}
 </article>

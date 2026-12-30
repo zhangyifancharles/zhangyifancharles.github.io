@@ -59,10 +59,10 @@ svg { max-width: 100%; }
   position: absolute;
   top: 0;
   left: calc(100% + 32px);
-  width: 144px;
-  height: 180px;
-  object-fit: cover;
+  width: 200px;
 }
+.profile-portrait img { width: 100%; }
+.profile-portrait svg { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; }
 .profile-content h1 { font-size: inherit; font-weight: 400; line-height: inherit; margin: 0 0 17px; }
 .profile-content p { margin: 0 0 17px; }
 .profile-content ul { margin: 0 0 17px; padding-left: 22px; }
@@ -101,8 +101,12 @@ svg { max-width: 100%; }
 @media (min-width: 1066px) {
   .note-year > h2 { position: sticky; top: 28px; width: 72px; height: 0; margin: 0 0 0 -92px; }
 }
+@keyframes blink { 0%, 100% { opacity: 0; } 94% { opacity: 1; } 97% { opacity: 0; } }
+@keyframes blink-twice { 0%, 45% { opacity: 1; } 20%, 65%, 100% { opacity: 0; } }
 /* Moving between pages: a short fade, a sliding menu line, and titles that travel to their page. */
 @media (prefers-reduced-motion: no-preference) {
+  .profile-portrait svg { animation: blink 5.5s step-end infinite; }
+  .profile-portrait:hover svg { animation: blink-twice .8s step-end; }
   @view-transition { navigation: auto; }
   ::view-transition-old(root), ::view-transition-new(root) { animation-duration: .2s; }
   ::view-transition-group(*) { animation-duration: .3s; }
@@ -113,9 +117,12 @@ svg { max-width: 100%; }
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; }
 }
-/* The portrait sits outside the 650px column; below this width it no longer fits beside it. */
-@media (max-width: 1065px) {
-  .profile-portrait { position: static; margin-bottom: 24px; }
+/* The portrait sits outside the 650px column; below this width the text flows around it instead. */
+@media (max-width: 1150px) {
+  .profile-portrait { position: relative; left: auto; float: right; width: 170px; margin: 0 0 16px 32px; }
+}
+@media (max-width: 560px) {
+  .profile-portrait { float: none; width: 140px; margin: 0 0 24px; }
 }
 /* Let the navigation wrap under the name instead of overlapping it. */
 @media (max-width: 760px) {
