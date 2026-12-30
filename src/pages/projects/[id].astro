@@ -13,7 +13,7 @@ const { Content } = await render(project);
   <div class="shell page-content">
     <a class="back-link" href="/projects/">← Projects</a>
     <h1>{project.data.title}</h1>
-    <p>{project.data.summary}</p>
+    {project.data.summary && <p>{project.data.summary}</p>}
     <ProjectFacts project={project} />
     <article class="prose"><Content /></article>
   </div>

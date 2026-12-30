@@ -8,7 +8,7 @@ What was chosen and why. Earlier versions and the full log are in this file's Gi
 - **Notes instead of a blog.** Short reactions and longer pieces share one format and one page. Nothing but the text is required, so that writing one takes no preparation.
 - **No metadata in notes.** The file name gives the date and the permanent address, so adding a title later never changes a link. In a trial, a colon in a metadata field stopped the whole site from building.
 - **A plain link to the notes from the homepage.** Showing the latest note there made the page too long.
-- **Projects stay in the menu while empty.** The owner plans to add some.
+- **Unpublished work shows only a name and “In progress”.** No description, dates, collaborators, or links until the owner says it can be public. This file and the commit messages are public too.
 - **Email and Instagram in the footer of every page.** In the header, contact links crowded the menu. The address is written out so that people who use webmail can copy it. These are the only two links, as the owner prefers; a separate contact page would hold too little.
 - **The RSS feed has no visible link.** Few visitors would recognize it, and feed readers find it by themselves.
 - **A drawing instead of a photograph.** The owner chose to keep Snoopy after learning that the character is protected by copyright. The credit is a courtesy, not permission. If the rights holder objects, replace the drawing.

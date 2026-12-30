@@ -10,10 +10,10 @@ export async function getNotes() {
 }
 export type Note = Awaited<ReturnType<typeof getNotes>>[number];
 
-/** Most recently started first. */
+/** Most recently started first; projects without a date come before the others. */
 export async function getProjects() {
   const entries = await getCollection('projects', isVisible);
-  return entries.sort((a, b) => b.data.started.localeCompare(a.data.started) || a.id.localeCompare(b.id));
+  return entries.sort((a, b) => (b.data.started ?? '9').localeCompare(a.data.started ?? '9') || a.id.localeCompare(b.id));
 }
 export type Project = CollectionEntry<'projects'>;
 export const hasPage = (project: Project) => Boolean(project.body?.trim());
@@ -24,7 +24,8 @@ const format = (date: Date, options: Intl.DateTimeFormatOptions) => new Intl.Dat
 export const formatDate = (date: Date) => format(date, { year: 'numeric', month: 'long', day: 'numeric' });
 export const shortDate = (date: Date) => format(date, { month: 'short', day: 'numeric' });
 export const isoDate = (date: Date) => date.toISOString().slice(0, 10);
-export function formatPeriod(started: string, ended?: string) {
+export function formatPeriod(started?: string, ended?: string) {
   const month = (value: string) => format(new Date(`${value}-01T00:00:00Z`), { year: 'numeric', month: 'short' });
+  if (!started) return ended ? month(ended) : 'In progress';
   return started === ended ? month(started) : `${month(started)} – ${ended ? month(ended) : 'present'}`;
 }

@@ -6,6 +6,6 @@ const { project } = Astro.props;
 ---
 <article class="project-row">
   <h2>{hasPage(project) ? <a href={`/projects/${project.id}/`}>{project.data.title}</a> : project.data.title}</h2>
-  <p>{project.data.summary}</p>
+  {project.data.summary && <p>{project.data.summary}</p>}
   <ProjectFacts project={project} />
 </article>
