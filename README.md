@@ -21,7 +21,13 @@ Open `http://127.0.0.1:4321/`. If running from an agent environment that backgro
 
 ## Write a note
 
-Notes hold everything from a two-sentence thought to a full article. A note is a plain text file in `src/content/notes/`, named after its date and time:
+Open https://zhangyifancharles.github.io/new/, type, and press **Publish** (or ⌘ Enter). The note is live in about a minute. Only the text is required. Unfinished text is kept in the browser until it is published.
+
+The first time, the page explains how to create a GitHub key and connect the browser. Give the key access to this repository only. It is stored in that browser, sent only to GitHub, and never added to the repository; anyone using that browser profile can publish. Keys last up to a year; when one expires, the page asks for a new one. A connected browser also shows a “New note” link on the Notes page. The writing page itself is public but does nothing without a key, and is not listed for search engines.
+
+### Note files
+
+Notes hold everything from a two-sentence thought to a full article. A note is a plain text file in `src/content/notes/`, named after its date and time. The writing page creates it; it can also be written by hand:
 
 ```text
 2026-12-30-1412.md
@@ -38,8 +44,6 @@ Two or three sentences, whatever I noticed.
 - To turn it into a longer piece, make the first line `# A title`. The list then shows the title and the first sentence, and the address stays the same.
 - Name the source on the last line if there is one. It is ordinary text, so colons and quotation marks are safe.
 - Markdown, footnotes, code, and `$math$` work. Put an image beside the note and write `![What it shows](./chart.png)`. An italic line right below an image becomes its caption.
-
-To write from a phone, bookmark https://zhangyifancharles.github.io/new/ while signed in to GitHub. It opens GitHub's editor on a new note with the file name filled in. Committing to `main` publishes it. The page is not linked from the site or listed for search engines, and only people with write access to the repository can add a note.
 
 This repository is public, and deleted text stays in its history. Keep private thoughts and drafts elsewhere.
 
@@ -67,7 +71,7 @@ Text below the metadata gives the project its own page. Without it, the project 
 
 The introduction is `src/content/about.md`, in Markdown, so it can hold links. Its first line is the greeting. The same text is used on `/` and `/about/`; `/about/` names `/` as its canonical address and is left out of the sitemap.
 
-`src/data/profile.json` holds the name, the site description, the portrait, the repository, and the contact links shown at the right of the header (`email`, `github`, `otherLinks`). Empty contact fields are omitted.
+`src/data/profile.json` holds the name, the site description, the portrait, the repository, the anonymous GitHub address used to sign published notes (`commitEmail`), and the contact links shown at the right of the header (`email`, `github`, `otherLinks`). Empty contact fields are omitted.
 
 The portrait is displayed at the right of the introduction, and above it in windows up to 1065px wide. The published JPEG is cropped, resized to 640 × 800, and saved without original camera metadata; the original photo is preserved outside the repository. Typography uses local Georgia / Times fonts without external font requests. The link preview image is `public/images/social-card.png`, exported from the SVG beside it.
 

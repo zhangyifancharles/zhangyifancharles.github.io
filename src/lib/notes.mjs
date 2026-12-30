@@ -15,7 +15,8 @@ function plainText(markdown) {
     .replace(/!\[[^\]]*\]\([^)]*\)/g, '')
     .replace(/\[([^\]]+)\]\([^)]*\)/g, '$1')
     .replace(/^>\s?/gm, '')
-    .replace(/[*`~]|\b_|_\b/g, '')
+    .replace(/(?<!\\)[*`~]|\b_|_\b/g, '')
+    .replace(/\\([^\w\s])/g, '$1')
     .replace(/\s+/g, ' ')
     .trim();
 }
@@ -39,4 +40,28 @@ export function parseNote(id, body = '') {
   const paragraphs = (heading ? text.slice(heading[0].length) : text).split(/\r?\n\s*\n/).map((block) => block.trim());
   const opening = paragraphs.find((block) => block && !/^(#|!\[|```|\$\$|\||<)/.test(block)) ?? '';
   return { id, date: noteDate(id), title: heading ? plainText(heading[1]) : undefined, excerpt: shorten(plainText(opening)) };
+}
+
+/** A note's file name, from the writer's local time.
+ * @param {Date} now
+ */
+export function noteId(now) {
+  const two = (/** @type {number} */ value) => String(value).padStart(2, '0');
+  return `${now.getFullYear()}-${two(now.getMonth() + 1)}-${two(now.getDate())}-${two(now.getHours())}${two(now.getMinutes())}`;
+}
+
+/** Turn what was typed on the writing page into a note file that reads the same way on the site.
+ * @param {{ text: string, title?: string, source?: string }} note
+ */
+export function composeNote({ text, title = '', source = '' }) {
+  const oneLine = (/** @type {string} */ value) => value.replace(/\s+/g, ' ').trim();
+  const from = oneLine(source).replace(/^(?:[—–-]+ ?)?(?:from )?/i, '');
+  const body = text
+    .replace(/\r\n?/g, '\n')
+    .trim()
+    .replace(/^(?=---|\+\+\+)/, '\\') // not a metadata block
+    .replace(/(?<=\S)[ \t]*\n(?=[ \t]*\S)/g, '  \n'); // keep single line breaks
+  const parts = [oneLine(title) && `# ${oneLine(title)}`, body, from && `— from ${from}`].filter(Boolean);
+  // Prices such as "$5 to $10" are not formulas; code and real formulas stay as typed.
+  return `${parts.join('\n\n').replace(/(```[\s\S]*?```|`[^`]*`|\\.|\$\$[\s\S]*?\$\$|\$(?=[^\s$])[^$\n]*(?<=[^\s$])\$(?!\d))|\$/g, (_, kept) => kept ?? '\\$')}\n`;
 }

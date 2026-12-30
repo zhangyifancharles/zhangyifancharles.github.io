@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { isVisible } from '../src/lib/publishing.mjs';
-import { noteDate, parseNote } from '../src/lib/notes.mjs';
+import { composeNote, noteDate, noteId, parseNote } from '../src/lib/notes.mjs';
 
 test('production excludes both drafts and samples', () => {
   assert.equal(isVisible({}), true);
@@ -40,4 +40,19 @@ test('long openings are cut at a whole word', () => {
 test('an empty or image-only note has an empty excerpt', () => {
   assert.equal(parseNote('2026-12-30', '').excerpt, '');
   assert.equal(parseNote('2026-12-30', '![A chart](./chart.png)').excerpt, '');
+});
+test('the writing page names a note after local time', () => {
+  const id = noteId(new Date(2026, 0, 2, 3, 4));
+  assert.equal(id, '2026-01-02-0304');
+  assert.equal(noteDate(id).toISOString(), '2026-01-02T00:00:00.000Z');
+});
+test('the writing page keeps line breaks and adds the optional parts', () => {
+  assert.equal(composeNote({ text: ' One.\r\nTwo.\n\nThree. ' }), 'One.  \nTwo.\n\nThree.\n');
+  assert.equal(composeNote({ text: 'Body.', title: ' A  title ', source: 'from Bowling Alone: a seminar' }), '# A title\n\nBody.\n\n— from Bowling Alone: a seminar\n');
+});
+test('typed text is not mistaken for metadata or formulas', () => {
+  assert.equal(composeNote({ text: '---\na: b' }), '\\---  \na: b\n');
+  assert.equal(composeNote({ text: 'From $5 to $10, $5-$10.' }), 'From \\$5 to \\$10, \\$5-\\$10.\n');
+  assert.equal(composeNote({ text: 'Keep $x^2$, \\$5, and `$ code`.' }), 'Keep $x^2$, \\$5, and `$ code`.\n');
+  assert.equal(parseNote('2026-01-02', composeNote({ text: 'Text.', title: 'Why $20 matters' })).title, 'Why $20 matters');
 });

@@ -8,6 +8,7 @@ for (const key of ['displayName', 'siteName', 'description']) {
 const about = await readFile(new URL('../src/content/about.md', import.meta.url), 'utf8');
 if (!/^# +\S/.test(about.trim())) errors.push('src/content/about.md must begin with a greeting line, such as "# Hello".');
 if (!/^[\w.-]+\/[\w.-]+$/.test(profile.repository ?? '')) errors.push('repository must look like owner/name.');
+if (!/^\S+@users\.noreply\.github\.com$/.test(profile.commitEmail ?? '')) errors.push('commitEmail must be an anonymous @users.noreply.github.com address.');
 if (profile.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(profile.email)) errors.push('Invalid email address.');
 for (const [label, value] of [['GitHub', profile.github], ...profile.otherLinks.map((link) => [link.label, link.url])]) {
   if (!value) continue;

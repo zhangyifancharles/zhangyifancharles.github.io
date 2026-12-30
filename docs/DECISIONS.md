@@ -1,5 +1,16 @@
 # Website decisions
 
+## 2026-12-30 — Write notes on the website itself
+
+The owner asked to add notes directly on the site, from a computer rather than a phone.
+
+- Turn `/new/` into a writing page that publishes through GitHub's API. It replaces the shortcut to GitHub's editor. The site stays static, with no server and no third-party script.
+- Use a fine-grained GitHub key limited to this repository's contents. The owner creates it and pastes it once; it is kept in that browser's local storage and never enters the repository.
+- Require only the text. Source and title are optional fields, so no Markdown knowledge is needed.
+- Keep typed line breaks, and do not read prices such as "$5 to $10" as formulas.
+- Sign published notes with GitHub's anonymous address so the owner's email address is not exposed.
+- Show a “New note” link on the Notes page only in a connected browser.
+
 ## 2026-12-30 — Notes replaces Blog
 
 The owner is an undergraduate and wants the site to show ongoing thinking rather than a list of achievements. The owner proposed a library of small reactions to things learned, found that it overlapped with Blog, asked for the two to be merged, and asked for Projects to stay.
