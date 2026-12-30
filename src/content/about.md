@@ -6,8 +6,6 @@ I'm an undergraduate at the School of International Studies, Peking University. 
 
 I'm using this website to write down the odd ideas I have while studying and doing research. They may be feelings about studying, the key to something that confused me a lot, or just some views. I'd like to share this joy with you.
 
-[Latest notes →](/notes/)
-
 My ambition is to explore the mechanisms that shape our society. I believe real, interesting problems and ideas matter. I hope to tackle such problems by working across disciplines.
 
 Here's what I'm curious about right now:
@@ -17,3 +15,5 @@ Here's what I'm curious about right now:
 - AI alignment and global governance.
 - Risk perception and decision-making.
 - Urban studies.
+
+[Latest notes →](/notes/)
