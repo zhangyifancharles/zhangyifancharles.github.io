@@ -1,3 +1,3 @@
 ---
-title: "Political emotions in language models"
+title: "Fear, anger, and political attitudes in large language models"
 ---
