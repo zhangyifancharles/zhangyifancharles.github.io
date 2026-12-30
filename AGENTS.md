@@ -22,6 +22,7 @@ The owner also publishes notes from the website, so GitHub is often ahead of thi
 | `src/content/about.md` | The homepage text |
 | `src/content/notes/` | One file per note, named by date and time: `2026-12-30-1412.md` |
 | `src/content/projects/`, `src/content/pages/` | One file per project or extra page; copy `_template.md` |
+| `public/projects/` | PDFs a project links to, in a folder named like the project |
 | `src/content.config.ts` | Which fields those files may have |
 | `src/lib/notes.ts` | The note format, shared by the site and the writing page |
 | `src/pages/new.astro`, `src/scripts/write.ts` | The writing page, which saves notes through GitHub's API |
