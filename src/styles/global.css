@@ -74,7 +74,7 @@ svg { max-width: 100%; }
 .page-heading { display: flex; justify-content: space-between; align-items: baseline; }
 .entry-meta { color: var(--quiet); font-size: 14px; line-height: 1.55; margin-bottom: 14px; }
 .back-link, .owner-link { font-size: 14px; }
-.back-link { margin-bottom: 30px; }
+.back-link { display: inline-block; margin-bottom: 14px; }
 .note-year { margin-bottom: 44px; }
 .note-year > h2 { font-size: 17px; line-height: 1.55; margin-bottom: 12px; }
 .note-row { display: grid; grid-template-columns: 72px minmax(0, 1fr); align-items: baseline; gap: 20px; margin-bottom: 34px; }
