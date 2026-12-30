@@ -1,5 +1,10 @@
 # Website decisions
 
+## 2026-12-30 — Introduction wording
+
+- Use the owner's own wording: Peking University first, then the double degree program at SILS, Waseda University.
+- Say "My ambition is to" and join it with the paragraph on problems and ideas. End that paragraph with the wish to tackle such problems by working across disciplines, in place of the line about disciplinary boundaries. The list of interests is unchanged. The owner turned down a version built around research questions as too academic for an undergraduate.
+
 ## 2026-12-30 — A calmer homepage
 
 The owner found the latest note at the end of the homepage too long, and chose a plain link over a shorter version.

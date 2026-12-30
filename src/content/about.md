@@ -2,11 +2,9 @@
 
 So nice to meet you here!
 
-I'm currently an undergraduate at the School of International Liberal Studies, Waseda University, and the School of International Studies, Peking University.
+I'm an undergraduate at the School of International Studies, Peking University. Now, I'm doing my double degree program at SILS, Waseda University.
 
-My aim is to explore the mechanisms that shape our society.
-
-I believe real, interesting problems and ideas matter. Problems should never be confined by disciplinary boundaries.
+My ambition is to explore the mechanisms that shape our society. I believe real, interesting problems and ideas matter. I hope to tackle such problems by working across disciplines.
 
 Here's what I'm curious about right now:
 
