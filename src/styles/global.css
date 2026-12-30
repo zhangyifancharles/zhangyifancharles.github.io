@@ -64,7 +64,8 @@ svg { max-width: 100%; }
   width: 200px;
 }
 .profile-portrait img { width: 100%; }
-.profile-portrait svg { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; }
+.profile-portrait svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.profile-portrait g { opacity: 0; }
 .profile-content h1 { font-size: inherit; font-weight: 400; line-height: inherit; margin: 0 0 17px; }
 .profile-content p { margin: 0 0 17px; }
 .profile-content ul { margin: 0 0 17px; padding-left: 22px; }
@@ -107,8 +108,10 @@ svg { max-width: 100%; }
 @keyframes blink-twice { 0%, 45% { opacity: 1; } 20%, 65%, 100% { opacity: 0; } }
 /* Moving between pages: a short fade, a sliding menu line, and titles that travel to their page. */
 @media (prefers-reduced-motion: no-preference) {
-  .profile-portrait svg { animation: blink 5.5s step-end infinite; }
-  .profile-portrait:hover svg { animation: blink-twice .8s step-end; }
+  .profile-portrait g { animation: blink 5.5s step-end infinite; }
+  .profile-portrait .snoopy { animation-duration: 7.3s; animation-delay: -4.5s; }
+  .profile-portrait:hover g { animation: blink-twice .8s step-end; }
+  .profile-portrait:hover .snoopy { animation-delay: .45s; }
   @view-transition { navigation: auto; }
   ::view-transition-old(root), ::view-transition-new(root) { animation-duration: .2s; }
   ::view-transition-group(*) { animation-duration: .3s; }

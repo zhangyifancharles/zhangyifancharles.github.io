@@ -7,7 +7,13 @@ import { site } from '../site';
   <Image src={portrait} alt={`Drawing of ${site.name} standing beside Snoopy`} loading="eager" />
   {/* Closed eyes, in the coordinates of the original 2000px drawing. A new picture needs new ones, or no blink. */}
   <svg viewBox="395 148 1240 1772" aria-hidden="true">
-    <path d="M810,347a27,15 0 1 0 54,0a27,15 0 1 0-54,0M917,349a27,15 0 1 0 54,0a27,15 0 1 0-54,0" fill="#f9cdaa" />
-    <path d="M815,345Q837,361 860,345M922,347Q944,363 967,347" fill="none" stroke="#0a0a0a" stroke-width="5" stroke-linecap="round" />
+    <g>
+      <path d="M810,347a27,15 0 1 0 54,0a27,15 0 1 0-54,0M917,349a27,15 0 1 0 54,0a27,15 0 1 0-54,0" fill="#f9cdaa" />
+      <path d="M815,345Q837,361 860,345M922,347Q944,363 967,347" fill="none" stroke="#0a0a0a" stroke-width="5" stroke-linecap="round" />
+    </g>
+    <g class="snoopy">
+      <path d="M1337,1355a13,20 0 1 0 26,0a13,20 0 1 0-26,0M1379,1361a14,21 0 1 0 28,0a14,21 0 1 0-28,0" fill="#fff" />
+      <path d="M1337,1356Q1349,1368 1362,1357M1380,1362Q1392,1374 1406,1363" fill="none" stroke="#0a0a0a" stroke-width="6.5" stroke-linecap="round" />
+    </g>
   </svg>
 </div>
