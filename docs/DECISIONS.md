@@ -1,5 +1,18 @@
 # Website decisions
 
+## 2026-12-30 — Small fixes after a full review
+
+The owner asked for the small issues found in a review to be fixed, and set content additions aside for now.
+
+- Show the portrait above the introduction, and the blog topics above the article list, in windows up to 1065px wide. Both sit outside the 650px column and were cut off there. The wider layout is unchanged.
+- Let the reading column shrink and the navigation wrap in narrow windows. This is a safeguard for resized desktop windows, not a mobile design; it adds the first width breakpoints to the stylesheet.
+- Stop converting article images to grayscale, so color figures stay readable. Text, links, and code remain black on white.
+- Replace the link preview image, which still showed the rejected warm-white and green "Notes & things" design, with a white card carrying the owner's name and stated aim.
+- Update the site description to cover the current research interests.
+- Label the header link Projects to match its page heading, and show the Blog heading on the Blog page.
+- Point `/about/` at `/` as its canonical address and leave it out of the sitemap, since both show the same introduction.
+- Omit the empty contact navigation until contact links are supplied.
+
 ## 2026-10-24 — Finalized research-interest list
 
 - Publish the owner's final five research interests: machine behavior and LLM-based social simulation; political behavior and political emotions; AI alignment and global governance; risk perception and decision-making; and urban studies.

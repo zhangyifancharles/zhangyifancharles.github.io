@@ -12,7 +12,7 @@ export default defineConfig({
   output: 'static',
   devToolbar: { enabled: false },
   trailingSlash: 'always',
-  integrations: [sitemap({ filter: (page) => !new URL(page).pathname.match(/\/404\/?$/) })],
+  integrations: [sitemap({ filter: (page) => !new URL(page).pathname.match(/\/(404|about)\/?$/) })],
   markdown: {
     processor: unified({
       remarkPlugins: [remarkMath, [remarkSiteLinks, { base: location.base }]],

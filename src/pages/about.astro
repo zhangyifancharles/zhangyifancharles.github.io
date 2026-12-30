@@ -1,7 +1,8 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ProfileContent from '../components/ProfileContent.astro';
+import { href } from '../lib/links';
 ---
-<BaseLayout title="About">
+<BaseLayout title="About" canonicalPath={href()}>
   <ProfileContent />
 </BaseLayout>
