@@ -19,6 +19,7 @@ What was chosen and why. Earlier versions and the full log are in this file's Gi
 - **White, black, one gray, one serif family.** Colored, illustrated, and card-based versions were rejected as too decorated.
 - **Local fonts.** Georgia and Times need no download and no request to another company.
 - **Only links within text are underlined.** With a line under every link, none stood out. Links that stand alone are clear from their place or an arrow, and show the line on hover. On the Projects page the arrow marks which projects can be opened.
+- **Fireworks at New Year** are the one seasonal decoration. `src/components/NewYear.astro` shows them from 1 to 3 January by the visitor's clock, every year, in the colors of the drawing. Open `/?new-year` in the local preview to see them on any day.
 - **Liveliness from small movements.** A blink, a sliding menu line, and the browser's own page transitions. All are off for visitors who prefer reduced motion.
 - **One layout that adapts.** Narrow windows and phones are supported without a separate mobile design.
 

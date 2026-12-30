@@ -1,0 +1,56 @@
+---
+// Fireworks above Snoopy and a greeting, from 1 to 3 January by the visitor's own clock.
+// To see them on any day, open http://127.0.0.1:4321/?new-year in the local preview.
+const bursts = [
+  { x: 1405, y: 525, size: 205, rays: 14, color: '#a32b38' },
+  { x: 1200, y: 258, size: 105, rays: 10, color: '#4d7ba6' },
+  { x: 1470, y: 890, size: 125, rays: 11, color: '#0a0a0a' },
+].map(({ x, y, size, rays, color }) => ({
+  color,
+  // Every other ray is shorter, so that a burst looks drawn by hand.
+  lines: Array.from({ length: rays }, (_, i) => {
+    const angle = (i / rays) * 2 * Math.PI + 0.2;
+    const end = size * (i % 2 ? 0.68 : 1);
+    const at = (r: number) => `${Math.round(x + r * Math.cos(angle))},${Math.round(y + r * Math.sin(angle))}`;
+    return `M${at(size * 0.26)}L${at(end)}`;
+  }),
+}));
+---
+<svg class="fireworks" viewBox="395 148 1240 1772" aria-hidden="true">
+  {bursts.map(({ color, lines }) => (
+    <g stroke={color}>{lines.map((d) => <path d={d} pathLength="1" />)}</g>
+  ))}
+</svg>
+
+<script>
+  const today = new Date();
+  const preview = import.meta.env.DEV && location.search === '?new-year';
+  if (preview || (today.getMonth() === 0 && today.getDate() <= 3)) {
+    document.documentElement.classList.add('new-year');
+    document.querySelector('.profile-content h1 + p')?.prepend('Happy New Year! ');
+  }
+</script>
+
+<style>
+  .fireworks { display: none; fill: none; stroke-width: 10; stroke-linecap: round; }
+  :global(.new-year) .fireworks { display: block; }
+  .fireworks g { opacity: 1; }
+  @media (prefers-reduced-motion: no-preference) {
+    /* A few rounds, and then the last fireworks stay as a drawing. */
+    .fireworks g { animation: none; }
+    .fireworks path {
+      stroke-dasharray: 1 2;
+      animation: burst .9s ease-out both, again 4.2s ease-out 3.4s 3;
+    }
+    .fireworks g:nth-child(2) path { animation-delay: .7s, 4.1s; }
+    .fireworks g:nth-child(3) path { animation-delay: 1.4s, 4.8s; }
+  }
+  @keyframes burst { from { stroke-dashoffset: 1.1; } to { stroke-dashoffset: 0; } }
+  @keyframes again {
+    0% { opacity: 1; stroke-dashoffset: 0; }
+    16% { opacity: 0; stroke-dashoffset: 0; }
+    17% { opacity: 0; stroke-dashoffset: 1.1; }
+    18% { opacity: 1; stroke-dashoffset: 1.1; }
+    40%, 100% { opacity: 1; stroke-dashoffset: 0; }
+  }
+</style>
