@@ -4,7 +4,7 @@ What was chosen and why. Earlier versions and the full log are in this file's Gi
 
 ## Content
 
-- **An introduction, not a list of achievements.** The owner is an undergraduate and wants the site to show ongoing thinking. The homepage uses the owner's own wording and holds no research statement.
+- **An introduction, not a list of achievements.** The owner is an undergraduate and wants the site to show ongoing thinking. The homepage uses the owner's own wording and holds no research statement. The greeting shows the owner's Chinese name, the only Chinese on the site.
 - **Notes instead of a blog.** Short reactions and longer pieces share one format and one page. Nothing but the text is required, so that writing one takes no preparation.
 - **No metadata in notes.** The file name gives the date and the permanent address, so adding a title later never changes a link. In a trial, a colon in a metadata field stopped the whole site from building.
 - **A plain link to the notes from the homepage.** Showing the latest note there made the page too long.

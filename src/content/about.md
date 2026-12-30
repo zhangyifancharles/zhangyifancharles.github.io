@@ -1,4 +1,4 @@
-# hi! i'm yifan charles!
+# hi! i'm yifan (<span lang="zh-Hans">逸凡</span>), or charles!
 
 So nice to meet you here!
 
